@@ -148,3 +148,31 @@ Pending execution of the NER demonstration, hybrid extraction demonstration, uni
 The initial scientific dictionary is manually defined and incomplete. The pretrained model may produce domain-specific recognition errors. Overlap resolution is heuristic, and normalized identifiers do not constitute verified entity linking.
 
 Independent entity-level evaluation and ablation experiments are planned for the evaluation phase.
+
+## Interaction 008 — Scientific Measurement and Context Extraction
+
+### AI assistance
+
+ChatGPT assisted with understanding scientific numerical representations, regular expressions, measurement qualifiers, unit normalization, temporal precision and contextual fact association.
+
+AI-generated implementation suggestions included unit conversion, date extraction, scientific measurement extraction, contextual measurement candidates, source provenance and dataset-wide processing.
+
+### Engineering decisions
+
+- Concentration values are normalized to mg/L.
+- Temperature values are normalized to degrees Celsius.
+- Original numerical values and units are preserved.
+- Measurement ranges and inequality operators are retained.
+- Temporal precision is preserved.
+- Missing or ambiguous context is explicitly represented.
+- Extracted measurements remain unverified candidates.
+
+### Student verification
+
+Pending execution of demonstration scripts, unit tests, dataset processing and manual inspection.
+
+### Limitations
+
+The initial extraction system uses regular expressions and heuristic context association. It does not reliably distinguish every observation, forecast, threshold, negation or hypothetical claim.
+
+Structured Water Quality Portal records require dedicated field-based extraction. Independent evaluation and failure analysis are planned.
