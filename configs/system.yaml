@@ -1,0 +1,32 @@
+project:
+  name: AquaTrace NLP
+  version: "0.1.0"
+  domain: sustainability
+
+ingestion:
+  supported_formats:
+    - pdf
+    - html
+    - csv
+
+preprocessing:
+  chunk_size: 256
+  chunk_overlap: 40
+
+retrieval:
+  default_strategy: adaptive
+  top_k: 5
+
+  bm25:
+    k1: 1.5
+    b: 0.75
+
+  semantic:
+    model: sentence-transformers/all-MiniLM-L6-v2
+
+verification:
+  enabled: true
+
+system:
+  device: cpu
+  random_seed: 42
