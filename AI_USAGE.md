@@ -176,3 +176,31 @@ Pending execution of demonstration scripts, unit tests, dataset processing and m
 The initial extraction system uses regular expressions and heuristic context association. It does not reliably distinguish every observation, forecast, threshold, negation or hypothetical claim.
 
 Structured Water Quality Portal records require dedicated field-based extraction. Independent evaluation and failure analysis are planned.
+
+## Interaction 009 — Natural Language Inference
+
+### AI assistance
+
+ChatGPT assisted with understanding natural language inference, premise-hypothesis classification, cross-encoder architectures, joint tokenization, self-attention, softmax probabilities and inference batching.
+
+AI-generated implementation suggestions included a pretrained DistilRoBERTa NLI wrapper, configuration-based label mapping, truncation detection, demonstration scripts and deterministic unit tests.
+
+### Engineering decisions
+
+- Use pretrained DistilRoBERTa as the initial NLI model.
+- Read class mappings from the model configuration.
+- Support both individual and batched inference.
+- Preserve probabilities for all three NLI classes.
+- Record input truncation.
+- Treat NLI predictions as evidence signals rather than verified scientific conclusions.
+- Combine NLI with scientific measurement and context checks in later phases.
+
+### Student verification
+
+Pending local model execution, architecture inspection, demonstration experiments and unit testing.
+
+### Limitations
+
+General-purpose NLI models may struggle with scientific terminology, numerical comparisons, unit conversions, temporal scope and complex negation.
+
+Model confidence is not equivalent to factual correctness. Independent evaluation and claim verification are required.
