@@ -56,3 +56,63 @@ To be recorded after implementation and testing.
 ## Responsibility
 
 The student is responsible for understanding, verifying, modifying and evaluating all submitted components. AI-generated code and suggested references will not be treated as automatically correct. Experimental results will be obtained through actual execution.
+
+## Interaction 004 — Traditional NLP and Lexical Retrieval
+
+**Prompt:** "phase 3"
+
+**AI contribution:**
+
+- Explained text normalization, tokenization, stemming and lemmatization.
+- Proposed scientific terminology-preserving preprocessing.
+- Generated initial document chunking implementation.
+- Assisted with custom TF-IDF and cosine similarity implementations.
+- Assisted with near-duplicate candidate detection.
+- Generated a custom BM25 retrieval engine using an inverted index.
+- Proposed automated tests and preprocessing experiments.
+
+**Engineering rationale:**
+
+The initial implementation preserves scientific terminology, numerical measurements, dates and negation. Near-duplicate candidates are flagged rather than automatically removed to avoid losing conflicting evidence.
+
+**Student verification:**
+
+Pending actual execution, mathematical verification, code review and testing.
+
+**Limitations:**
+
+Lexical retrieval cannot reliably recognize synonyms or contextual meaning. Incremental retrieval indexing, semantic document classification, transformer-based language understanding and contradiction detection remain under development.
+
+**Corrections and experimental results:**
+
+To be completed using actual implementation findings.
+
+## Interaction 005 — Semantic Retrieval and Vector Embeddings
+
+**Prompt:** Start Phase 4 of AquaTrace NLP: Semantic Retrieval and Vector Embeddings. Teach me the concepts, mathematics, GPU setup, Sentence Transformers and FAISS from scratch as we build.
+
+**AI contribution:**
+
+- Explained static and contextual embeddings, Word2Vec, sentence embeddings, mean pooling and vector normalization.
+- Proposed GPU-accelerated embedding generation using PyTorch and Sentence Transformers.
+- Assisted with MiniLM embedding integration.
+- Assisted with exact and approximate FAISS indexing.
+- Proposed tokenizer-aware semantic chunking to reduce input truncation.
+- Assisted with index persistence, evidence metadata mapping and automated tests.
+- Explained retrieval evaluation metrics.
+
+**Engineering decisions:**
+
+The original custom TF-IDF, cosine similarity, BM25 and near-duplicate detection implementations are retained. MiniLM is selected as an initial lightweight embedding model. GPU-based encoding and CPU-based FAISS indexing are used to balance hardware requirements.
+
+**Student verification:**
+
+Pending local GPU verification, dependency installation, execution, code review and retrieval experiments.
+
+**Limitations:**
+
+Semantic similarity does not establish factual correctness. The current model may struggle with numerical measurements, negation, scientific terminology and temporal constraints. Index updates currently require rebuilding. Model revision pinning, embedding caching and full end-to-end tests remain pending.
+
+**Experimental results:**
+
+To be completed using measured results.
