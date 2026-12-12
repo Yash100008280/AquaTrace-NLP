@@ -116,3 +116,35 @@ Semantic similarity does not establish factual correctness. The current model ma
 **Experimental results:**
 
 To be completed using measured results.
+
+## Interaction 007 — Named Entity Recognition and Hybrid Scientific Entity Extraction
+
+### AI assistance
+
+ChatGPT assisted with understanding BIO tagging, BERT token classification, subword label alignment, character offsets, entity normalization and strict entity-level evaluation.
+
+AI-generated implementation suggestions included:
+
+- Pretrained BERT-based named entity recognition.
+- Scientific dictionary-based entity extraction.
+- Hybrid entity extraction and overlap resolution.
+- Canonical entity normalization.
+- Entity mention identifiers and source provenance.
+- Dataset-wide entity extraction.
+- Deterministic unit tests.
+
+### Engineering decisions
+
+A hybrid approach was selected because general-purpose NER models do not directly support all environmental and scientific entity categories required by AquaTrace NLP.
+
+Scientific parameter distinctions are preserved during normalization to avoid incorrectly merging related but non-equivalent measurements.
+
+### Student verification
+
+Pending execution of the NER demonstration, hybrid extraction demonstration, unit tests and dataset extraction pipeline.
+
+### Limitations
+
+The initial scientific dictionary is manually defined and incomplete. The pretrained model may produce domain-specific recognition errors. Overlap resolution is heuristic, and normalized identifiers do not constitute verified entity linking.
+
+Independent entity-level evaluation and ablation experiments are planned for the evaluation phase.
