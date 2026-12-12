@@ -1,0 +1,5 @@
+experiment,model,epochs,gradient_accumulation,weighted_loss,optimizer_updates,accuracy,macro_f1
+E1,TFIDF_LogisticRegression,,,true,,0.4667,0.4278
+E2,DistilBERT,3,4,false,12,0.2667,0.0702
+E2b,DistilBERT,8,1,false,112,0.4000,0.1786
+E2c,DistilBERT,8,1,true,112,0.4667,0.3687

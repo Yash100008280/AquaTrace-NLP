@@ -1,0 +1,132 @@
+{
+    "model": "distilbert-base-uncased",
+    "training_examples": 54,
+    "validation_examples": 15,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "total_parameters": 66958086,
+    "trainable_parameters": 66958086,
+    "accuracy": 0.26666666666666666,
+    "precision_macro": 0.044444444444444446,
+    "recall_macro": 0.16666666666666666,
+    "f1_macro": 0.07017543859649122,
+    "training_time_seconds": 31.265165099990554,
+    "inference_time_seconds": 0.03772140000364743,
+    "best_checkpoint": "C:\\Users\\Yash\\AquaTrace-NLP\\models\\document_classifier\\checkpoints\\checkpoint-4",
+    "training_metrics": {
+        "train_runtime": 30.9105,
+        "train_samples_per_second": 5.241,
+        "train_steps_per_second": 0.388,
+        "total_flos": 10730624698368.0,
+        "train_loss": 5.969828287760417,
+        "epoch": 3.0
+    },
+    "classification_report": {
+        "CAUSES_DRIVERS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+        },
+        "WATER_QUALITY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "HEALTH_IMPACTS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+        },
+        "MONITORING_FORECASTING": {
+            "precision": 0.26666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.42105263157894735,
+            "support": 4.0
+        },
+        "MITIGATION_POLICY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "GENERAL_BACKGROUND": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "accuracy": 0.26666666666666666,
+        "macro avg": {
+            "precision": 0.044444444444444446,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.07017543859649122,
+            "support": 15.0
+        },
+        "weighted avg": {
+            "precision": 0.07111111111111111,
+            "recall": 0.26666666666666666,
+            "f1-score": 0.11228070175438595,
+            "support": 15.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+        ]
+    ],
+    "class_order": [
+        "CAUSES_DRIVERS",
+        "WATER_QUALITY",
+        "HEALTH_IMPACTS",
+        "MONITORING_FORECASTING",
+        "MITIGATION_POLICY",
+        "GENERAL_BACKGROUND"
+    ]
+}

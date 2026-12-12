@@ -1,0 +1,120 @@
+{
+    "model": "TF-IDF + Logistic Regression",
+    "training_examples": 54,
+    "validation_examples": 15,
+    "accuracy": 0.4666666666666667,
+    "precision_macro": 0.5347222222222222,
+    "recall_macro": 0.5555555555555555,
+    "f1_macro": 0.42777777777777776,
+    "training_time_seconds": 0.1038346000132151,
+    "inference_time_seconds": 0.006915400008438155,
+    "classification_report": {
+        "CAUSES_DRIVERS": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 3.0
+        },
+        "WATER_QUALITY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "HEALTH_IMPACTS": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+        },
+        "MONITORING_FORECASTING": {
+            "precision": 0.375,
+            "recall": 0.75,
+            "f1-score": 0.5,
+            "support": 4.0
+        },
+        "MITIGATION_POLICY": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+        },
+        "GENERAL_BACKGROUND": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 1.0
+        },
+        "accuracy": 0.4666666666666667,
+        "macro avg": {
+            "precision": 0.5347222222222222,
+            "recall": 0.5555555555555555,
+            "f1-score": 0.42777777777777776,
+            "support": 15.0
+        },
+        "weighted avg": {
+            "precision": 0.6222222222222222,
+            "recall": 0.4666666666666667,
+            "f1-score": 0.41777777777777775,
+            "support": 15.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            1,
+            0,
+            0,
+            0,
+            0,
+            2
+        ],
+        [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            3,
+            1,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+        ]
+    ],
+    "class_order": [
+        "CAUSES_DRIVERS",
+        "WATER_QUALITY",
+        "HEALTH_IMPACTS",
+        "MONITORING_FORECASTING",
+        "MITIGATION_POLICY",
+        "GENERAL_BACKGROUND"
+    ]
+}
