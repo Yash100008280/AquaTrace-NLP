@@ -24,37 +24,34 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# Intermediate classification datasets
+/data/labeled/classification.csv
+/data/labeled/classification_annotated.csv
+/data/labeled/classification_v2.csv
+/data/labeled/classification_v2_sampled.csv
+/data/labeled/classification_v3.csv
+/data/labeled/*_backup.csv
+
 # Local databases and indexes
 *.db
 *.sqlite
 *.faiss
 
-# Large model checkpoints
+# Large model checkpoints & caches
 checkpoints/
 models/
-
-# Operating system files
-.DS_Store
-Thumbs.db
-
-@'
-
-# Temporary repository backup archives
-/*.zip
-
-# Local model caches
 .cache/
 huggingface_cache/
 
 # Streamlit credentials
 **/.streamlit/secrets.toml
 
-# Local annotation backups
-data/labeled/*_backup.csv
+# Generated visualizations & backups
+/outputs/knowledge_graph.html
+/*.zip
 
-# Temporary files
+# Temporary & OS files
 *.tmp
 *.log
-
-'@ | Add-Content -Encoding utf8 .gitignore
-/*.zip
+.DS_Store
+Thumbs.db
