@@ -1,0 +1,2597 @@
+﻿
+========================================
+E:\AquaTrace-NLP\src\language_understanding\nli.py
+========================================
+
+import torch
+
+from transformers import (
+    AutoTokenizer,
+    AutoModelForSequenceClassification
+)
+
+
+VALID_LABELS = {
+    "entailment",
+    "neutral",
+    "contradiction"
+}
+
+
+def validate_label_mapping(id2label):
+
+    mapping = {
+
+        int(index): str(label).strip().lower()
+
+        for index, label in id2label.items()
+    }
+
+    if set(mapping) != {0, 1, 2}:
+
+        raise ValueError(
+            f"Unexpected NLI class IDs: {mapping}"
+        )
+
+    if set(mapping.values()) != VALID_LABELS:
+
+        raise ValueError(
+            f"Unexpected NLI labels: {mapping}"
+        )
+
+    return mapping
+
+
+def decode_logits(logits, id2label):
+
+    if logits.ndim != 2 or logits.shape[1] != 3:
+
+        raise ValueError(
+            "Expected logits with shape (batch_size, 3)."
+        )
+
+    mapping = validate_label_mapping(id2label)
+
+    probabilities = torch.softmax(
+        logits.float(),
+        dim=-1
+    )
+
+    results = []
+
+    for row in probabilities:
+
+        predicted_id = int(
+            torch.argmax(row).item()
+        )
+
+        scores = {
+
+            mapping[index]: float(row[index].item())
+
+            for index in range(3)
+        }
+
+        results.append({
+
+            "label": mapping[predicted_id],
+
+            "confidence": scores[
+                mapping[predicted_id]
+            ],
+
+            "scores": scores
+        })
+
+    return results
+
+
+class InferenceModel:
+
+    def __init__(
+
+        self,
+
+        model_name="cross-encoder/nli-distilroberta-base",
+
+        device=None,
+
+        max_length=512
+    ):
+
+        if device is None:
+
+            device = (
+                "cuda"
+                if torch.cuda.is_available()
+                else "cpu"
+            )
+
+        self.device = torch.device(device)
+
+        self.model_name = model_name
+
+        self.max_length = max_length
+
+        print("NLI device:", self.device)
+
+        self.tokenizer = (
+            AutoTokenizer.from_pretrained(
+                model_name
+            )
+        )
+
+        self.model = (
+            AutoModelForSequenceClassification
+            .from_pretrained(model_name)
+        )
+
+        self.model.to(self.device)
+
+        self.model.eval()
+
+        self.id2label = validate_label_mapping(
+            self.model.config.id2label
+        )
+
+        self.parameter_count = sum(
+
+            parameter.numel()
+
+            for parameter in self.model.parameters()
+        )
+
+        print("NLI label mapping:", self.id2label)
+
+        print(
+            "Model parameters:",
+            f"{self.parameter_count:,}"
+        )
+
+    def compare_batch(
+
+        self,
+
+        pairs,
+
+        batch_size=8
+    ):
+
+        if batch_size <= 0:
+
+            raise ValueError(
+                "batch_size must be positive."
+            )
+
+        pairs = list(pairs)
+
+        for premise, hypothesis in pairs:
+
+            if not isinstance(premise, str):
+
+                raise TypeError(
+                    "Premise must be a string."
+                )
+
+            if not isinstance(hypothesis, str):
+
+                raise TypeError(
+                    "Hypothesis must be a string."
+                )
+
+            if not premise.strip():
+
+                raise ValueError(
+                    "Premise cannot be empty."
+                )
+
+            if not hypothesis.strip():
+
+                raise ValueError(
+                    "Hypothesis cannot be empty."
+                )
+
+        results = []
+
+        for start in range(
+            0,
+            len(pairs),
+            batch_size
+        ):
+
+            batch = pairs[
+                start:start + batch_size
+            ]
+
+            premises = [
+                pair[0] for pair in batch
+            ]
+
+            hypotheses = [
+                pair[1] for pair in batch
+            ]
+
+            # Inspect token lengths before truncation.
+
+            original_tokens = self.tokenizer(
+
+                premises,
+
+                hypotheses,
+
+                truncation=False,
+
+                padding=False,
+
+                verbose=False
+            )
+
+            lengths = [
+
+                len(ids)
+
+                for ids in original_tokens["input_ids"]
+            ]
+
+            inputs = self.tokenizer(
+
+                premises,
+
+                hypotheses,
+
+                padding=True,
+
+                truncation=True,
+
+                max_length=self.max_length,
+
+                return_tensors="pt",
+
+                return_token_type_ids=False
+            )
+
+            inputs = {
+
+                key: value.to(self.device)
+
+                for key, value in inputs.items()
+            }
+
+            with torch.inference_mode():
+
+                outputs = self.model(**inputs)
+
+                logits = outputs.logits
+
+            predictions = decode_logits(
+
+                logits,
+
+                self.id2label
+            )
+
+            for prediction, length in zip(
+                predictions,
+                lengths
+            ):
+
+                prediction.update({
+
+                    "model": self.model_name,
+
+                    "input_tokens": length,
+
+                    "truncated":
+                        length > self.max_length
+                })
+
+                results.append(prediction)
+
+        return results
+
+    def compare(self, premise, hypothesis):
+
+        return self.compare_batch(
+
+            [(premise, hypothesis)],
+
+            batch_size=1
+        )[0]
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\answer_generator.py
+========================================
+
+class AnswerGenerator:
+
+    def generate(
+        self,
+        query,
+        verified_claims,
+        contradictions=None
+    ):
+
+        citations = {}
+
+        findings = {
+            "SUPPORTED": [],
+            "REFUTED": [],
+            "CONFLICTING": [],
+            "INSUFFICIENT_EVIDENCE": []
+        }
+
+        def register_citation(evidence):
+
+            key = (
+                evidence.get("source_path"),
+                evidence.get("chunk_id"),
+                evidence.get("text")
+            )
+
+            if key not in citations:
+
+                citations[key] = {
+                    "citation_id": (
+                        f"E{len(citations) + 1}"
+                    ),
+                    "chunk_id": evidence.get(
+                        "chunk_id"
+                    ),
+                    "source_path": evidence.get(
+                        "source_path"
+                    ),
+                    "locator": evidence.get(
+                        "locator"
+                    ),
+                    "text": evidence.get("text")
+                }
+
+            return citations[key]["citation_id"]
+
+        for result in verified_claims:
+
+            support_ids = list(dict.fromkeys(
+                register_citation(item)
+                for item in result.get(
+                    "supporting_evidence", []
+                )
+            ))
+
+            refutation_ids = list(dict.fromkeys(
+                register_citation(item)
+                for item in result.get(
+                    "contradicting_evidence", []
+                )
+            ))
+
+            verdict = result["verdict"]
+
+            # Never present a decisive finding
+            # without its corresponding evidence.
+            if (
+                verdict == "SUPPORTED"
+                and not support_ids
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            if (
+                verdict == "REFUTED"
+                and not refutation_ids
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            if (
+                verdict == "CONFLICTING"
+                and not (
+                    support_ids and refutation_ids
+                )
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            finding = {
+                "claim": result["claim"],
+                "verdict": verdict,
+                "supporting_citations": support_ids,
+                "contradicting_citations": refutation_ids,
+                "max_support": result.get(
+                    "max_support", 0.0
+                ),
+                "max_refutation": result.get(
+                    "max_refutation", 0.0
+                ),
+                "attempt_count": result.get(
+                    "attempt_count", 1
+                ),
+                "errors": result.get("errors", [])
+            }
+
+            findings[verdict].append(finding)
+
+        lines = [
+            "# AquaTrace Investigation Report",
+            "",
+            f"Question: {query}",
+            ""
+        ]
+
+        sections = [
+            ("SUPPORTED", "Supported findings"),
+            ("REFUTED", "Refuted candidate claims"),
+            ("CONFLICTING", "Conflicting evidence"),
+            (
+                "INSUFFICIENT_EVIDENCE",
+                "Unresolved claims"
+            )
+        ]
+
+        def format_citations(ids):
+
+            return " ".join(
+                f"[{citation}]" for citation in ids
+            )
+
+        for verdict, heading in sections:
+
+            lines.append(f"## {heading}")
+            lines.append("")
+
+            if not findings[verdict]:
+
+                lines.append(
+                    "No findings in this category."
+                )
+
+            for item in findings[verdict]:
+
+                claim = item["claim"]
+
+                support = format_citations(
+                    item["supporting_citations"]
+                )
+
+                refutation = format_citations(
+                    item["contradicting_citations"]
+                )
+
+                if verdict == "SUPPORTED":
+
+                    lines.append(
+                        f"- {claim} {support}"
+                    )
+
+                elif verdict == "REFUTED":
+
+                    lines.append(
+                        f'- Evidence contradicts '
+                        f'the claim "{claim}" '
+                        f'{refutation}'
+                    )
+
+                elif verdict == "CONFLICTING":
+
+                    lines.append(
+                        f'- Unresolved conflict: "{claim}"'
+                    )
+
+                    lines.append(
+                        f"  Supporting: {support}"
+                    )
+
+                    lines.append(
+                        f"  Contradicting: {refutation}"
+                    )
+
+                else:
+
+                    lines.append(
+                        f'- Could not establish: "{claim}"'
+                    )
+
+            lines.append("")
+
+        conflicts = (
+            contradictions or {}
+        ).get("potential_conflicts", [])
+
+        lines.extend([
+            "## Potential numerical conflicts",
+            ""
+        ])
+
+        if conflicts:
+
+            for conflict in conflicts:
+
+                lines.append(
+                    f"- Facts {conflict.get('fact_a')} "
+                    f"and {conflict.get('fact_b')}: "
+                    f"{conflict.get('reason')}"
+                )
+
+        else:
+
+            lines.append(
+                "No potential numerical conflicts "
+                "were detected among the examined facts."
+            )
+
+        lines.extend([
+            "",
+            "## Inferred relationships",
+            "",
+            "No automatically verified multi-hop "
+            "inferences are asserted.",
+            "",
+            "## Sources",
+            ""
+        ])
+
+        for citation in citations.values():
+
+            lines.append(
+                f"[{citation['citation_id']}] "
+                f"{citation['source_path']} | "
+                f"{citation['locator']}"
+            )
+
+        abstained = not bool(
+            findings["SUPPORTED"]
+        )
+
+        if abstained:
+
+            lines.extend([
+                "",
+                "## Conclusion",
+                "",
+                "Insufficient verified supporting "
+                "evidence to provide a definitive answer."
+            ])
+
+        lines.extend([
+            "",
+            "Automated evidence assessment. "
+            "Scientific conclusions require human review."
+        ])
+
+        return {
+            "query": query,
+            "answer": "\n".join(lines),
+            "findings": findings,
+            "citations": list(citations.values()),
+            "citation_count": len(citations),
+            "supported_count": len(
+                findings["SUPPORTED"]
+            ),
+            "abstained": abstained,
+            "requires_human_review": True
+        }
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\claim_extractor.py
+========================================
+import re
+
+from src.preprocessing.tokenizer import tokenize
+
+
+class ClaimExtractor:
+
+    STOPWORDS = {
+        "a", "an", "the", "is", "are",
+        "was", "were", "of", "in", "on",
+        "at", "to", "for", "with", "by",
+        "what", "how", "why", "which",
+        "does", "do", "did",
+    }
+
+    def __init__(self, min_words=6, max_words=80):
+        self.min_words = min_words
+        self.max_words = max_words
+
+    def keywords(self, text):
+        terms = set()
+
+        for token in tokenize(text):
+            token = token.lower()
+
+            if token in self.STOPWORDS:
+                continue
+
+            # Normalize simple plural forms.
+            if (
+                len(token) > 4
+                and token.endswith("s")
+                and not token.endswith(("ss", "us", "is"))
+            ):
+                token = token[:-1]
+
+            terms.add(token)
+
+        return terms
+
+    def similarity(self, first, second):
+        a = self.keywords(first)
+        b = self.keywords(second)
+        union = a | b
+
+        if not union:
+            return 0.0
+
+        return len(a & b) / len(union)
+
+    @staticmethod
+    def split_sentences(text):
+        return [
+            sentence.strip()
+            for sentence in re.split(r"(?<=[.!?])\s+|\n+", text)
+            if sentence.strip()
+        ]
+
+    @staticmethod
+    def decompose_claim(sentence):
+        # Separate independent numerical assertions
+        # from preceding qualitative assertions.
+        pattern = (
+            r"\s+and\s+"
+            r"(?=there\s+(?:are|is|were|was)\s+)"
+        )
+
+        parts = re.split(
+            pattern,
+            sentence,
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )
+
+        if len(parts) == 1:
+            return [sentence]
+
+        first = parts[0].strip()
+        second = parts[1].strip()
+
+        # Only apply this rule to numerical clauses.
+        if not re.search(r"\d", second):
+            return [sentence]
+
+        first = first.rstrip(".") + "."
+
+        return [
+            first,
+            sentence,
+        ]
+
+    def extract(self, query, evidence, max_claims=5):
+        if max_claims <= 0:
+            raise ValueError("max_claims must be positive.")
+
+        candidates = {}
+
+        for document in evidence:
+            # Preserve alternative passages from evidence aggregation.
+            passages = [document["text"]]
+            passages.extend(
+                item["text"]
+                for item in document.get("retrieval_history", [])
+                if item.get("text")
+            )
+
+            for passage in dict.fromkeys(passages):
+                atomic_sentences = []
+
+                for original_sentence in self.split_sentences(passage):
+                    atomic_sentences.extend(
+                        self.decompose_claim(original_sentence)
+                    )
+
+                for sentence in atomic_sentences:
+                    word_count = len(sentence.split())
+
+                    if not (self.min_words <= word_count <= self.max_words):
+                        continue
+
+                    if sentence.endswith("?"):
+                        continue
+
+                    # Reject navigation and referral sentences.
+                    if re.search(
+                        r"\b(?:visit|click here|read more|"
+                        r"for more information|for information regarding|"
+                        r"learn more|as explained above)\b",
+                        sentence,
+                        flags=re.IGNORECASE,
+                    ):
+                        continue
+
+                    relevance = self.similarity(query, sentence)
+
+                    if relevance == 0:
+                        continue
+
+                    evidence_score = document.get("evidence_score", 0.0)
+
+                    score = (
+                        0.6 * relevance
+                        + 0.4 * evidence_score
+                    )
+
+                    # Prioritize definitions for definition questions.
+                    if re.match(
+                        r"^\s*(what is|what are|define)\b",
+                        query,
+                        flags=re.IGNORECASE,
+                    ):
+                        terms = self.keywords(query)
+
+                        for term in terms:
+                            pattern = (
+                                rf"\b{re.escape(term)}s?\b"
+                                r"(?:\s*,[^,]{1,80},)?"
+                                r"\s+(?:is|are|refers to|means)\b"
+                            )
+
+                            if re.search(
+                                pattern,
+                                sentence,
+                                flags=re.IGNORECASE,
+                            ):
+                                score += 0.5
+                                break
+
+                    key = " ".join(sentence.casefold().split())
+
+                    origin = {
+                        "chunk_id": document["chunk_id"],
+                        "source_path": document.get("source_path"),
+                        "locator": document.get("locator"),
+                    }
+
+                    if key not in candidates:
+                        candidates[key] = {
+                            "claim": sentence,
+                            "claim_score": score,
+                            "query_similarity": relevance,
+                            "origins": [origin],
+                        }
+                    else:
+                        item = candidates[key]
+
+                        if origin not in item["origins"]:
+                            item["origins"].append(origin)
+
+                        item["claim_score"] = max(
+                            item["claim_score"],
+                            score,
+                        )
+
+        ranked = sorted(
+            candidates.values(),
+            key=lambda item: (
+                -item["claim_score"],
+                item["claim"],
+            ),
+        )
+
+        selected = ranked[:max_claims]
+
+        for index, item in enumerate(selected, start=1):
+            item["claim_id"] = f"C{index}"
+            item["verification_status"] = "unverified"
+
+        return selected
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\claim_verifier.py
+========================================
+import re
+from time import perf_counter
+
+from src.reasoning.verification_context import VerificationContext
+
+
+class ClaimVerifier:
+
+    def __init__(
+        self,
+        retriever=None,
+        nli_model=None,
+        context_checker=None,
+        threshold=0.9,
+    ):
+        if not 0 < threshold <= 1:
+            raise ValueError("Threshold must be between 0 and 1.")
+
+        self.threshold = threshold
+        self.retriever = retriever
+        self.nli_model = nli_model
+        self.context_checker = (
+            context_checker
+            if context_checker is not None
+            else VerificationContext()
+        )
+
+    def get_retriever(self):
+        if self.retriever is None:
+            from src.retrieval.investigation_retriever import (
+                InvestigationRetriever,
+            )
+
+            self.retriever = InvestigationRetriever()
+
+        return self.retriever
+
+    def get_nli_model(self):
+        if self.nli_model is None:
+            from src.language_understanding.nli import InferenceModel
+
+            self.nli_model = InferenceModel()
+
+        return self.nli_model
+
+    def decide(self, support, refutation):
+        supported = support >= self.threshold
+        refuted = refutation >= self.threshold
+
+        if supported and refuted:
+            return "CONFLICTING"
+
+        if supported:
+            return "SUPPORTED"
+
+        if refuted:
+            return "REFUTED"
+
+        return "INSUFFICIENT_EVIDENCE"
+
+    def select_evidence_sentences(self, text, claim):
+        stopwords = {
+            "the", "a", "an", "is", "are",
+            "was", "were", "of", "in", "on",
+            "to", "and", "for", "there",
+            "be", "by", "with", "that",
+        }
+
+        def keywords(value):
+            return {
+                word.rstrip("s")
+                for word in re.findall(
+                    r"[a-zA-Z]+",
+                    value.lower(),
+                )
+                if word not in stopwords
+                and len(word) > 2
+            }
+
+        claim_terms = keywords(claim)
+        sentences = re.split(r"(?<=[.!?])\s+", text)
+        ranked = []
+
+        for sentence in sentences:
+            sentence = sentence.strip()
+
+            if len(sentence.split()) < 5:
+                continue
+
+            if sentence.endswith("?"):
+                continue
+
+            if not sentence[0].isupper():
+                continue
+
+            overlap = len(claim_terms & keywords(sentence))
+
+            if overlap == 0:
+                continue
+
+            ranked.append((overlap, sentence))
+
+        ranked.sort(
+            key=lambda item: item[0],
+            reverse=True,
+        )
+
+        return [
+            sentence
+            for _, sentence in ranked[:3]
+        ]
+
+    def verify(
+        self,
+        claim,
+        top_k=10,
+        candidate_k=30,
+        excluded_sources=None,
+        retrieval_query=None,
+        excluded_chunks=None,
+    ):
+        if not isinstance(claim, str):
+            raise TypeError("Claim must be a string.")
+
+        claim = claim.strip()
+
+        if not claim:
+            raise ValueError("Claim cannot be empty.")
+
+        # CHANGE 2: Prepare the retrieval query
+        if (
+            retrieval_query is not None
+            and not isinstance(retrieval_query, str)
+        ):
+            raise TypeError("Retrieval query must be a string.")
+
+        retrieval_query = (
+            claim
+            if retrieval_query is None
+            else retrieval_query.strip()
+        )
+
+        if not retrieval_query:
+            raise ValueError("Retrieval query cannot be empty.")
+
+        excluded_chunks = set(excluded_chunks or [])
+
+        if not 0 < top_k <= candidate_k:
+            raise ValueError("Invalid retrieval budget.")
+
+        start = perf_counter()
+
+        excluded_sources = set(excluded_sources or [])
+
+        retriever = self.get_retriever()
+
+        # CHANGE 3: Search using the retrieval query
+        response = retriever.search(
+            retrieval_query,
+            top_k=candidate_k,
+            candidate_k=candidate_k,
+            rerank_k=candidate_k,
+            use_reranker=True,
+            use_structured=False,
+            mode="all",
+        )
+
+        candidates = []
+        seen = set()
+
+        for document in response["textual_results"]:
+            source = document.get("source_path")
+
+            if not source:
+                continue
+
+            if source in excluded_sources:
+                continue
+
+            chunk_id = document["chunk_id"]
+
+            # CHANGE 4: Exclude previously examined chunks
+            if (
+                chunk_id in seen
+                or chunk_id in excluded_chunks
+            ):
+                continue
+
+            seen.add(chunk_id)
+            candidates.append(document)
+
+        assessments = []
+        supporting = []
+        contradicting = []
+
+        max_support = 0.0
+        max_refutation = 0.0
+
+        nli_attempts = 0
+
+        for document in candidates:
+            if nli_attempts >= top_k:
+                break
+
+            text = document["text"]
+
+            context = self.context_checker.check(
+                claim,
+                text,
+            )
+
+            assessment = {
+                "chunk_id": document["chunk_id"],
+                "source_path": document["source_path"],
+                "locator": document.get("locator"),
+                "text": text,
+                "context": context,
+                "nli": None,
+                "assessment": "INELIGIBLE",
+            }
+
+            if not context["eligible"]:
+                assessments.append(assessment)
+                continue
+
+            nli_attempts += 1
+
+            nli = self.get_nli_model()
+
+            # IMPORTANT: Verify the original claim,
+            # not the reformulated retrieval query.
+            prediction = nli.compare(
+                text,
+                claim,
+            )
+
+            assessment["verification_text"] = text
+            assessment["verification_scope"] = "chunk"
+            assessment["chunk_nli"] = prediction
+
+            # Restrict focused verification to general claims.
+            # Keep full context for numerical and temporal claims.
+            general_claim = not re.search(
+                r"\d|"
+                r"\b(?:before|after|during|"
+                r"increased|decreased|compared)\b",
+                claim,
+                flags=re.IGNORECASE,
+            )
+
+            if (
+                general_claim
+                and not prediction.get("truncated", False)
+                and max(
+                    prediction["scores"]["entailment"],
+                    prediction["scores"]["contradiction"],
+                ) < self.threshold
+            ):
+                sentences = self.select_evidence_sentences(
+                    text,
+                    claim,
+                )
+
+                focused_predictions = []
+
+                for sentence in sentences:
+                    sentence_context = self.context_checker.check(
+                        claim,
+                        sentence,
+                    )
+
+                    if not sentence_context["eligible"]:
+                        continue
+
+                    focused = nli.compare(
+                        sentence,
+                        claim,
+                    )
+
+                    if focused.get("truncated", False):
+                        continue
+
+                    focused_predictions.append({
+                        "text": sentence,
+                        "nli": focused,
+                    })
+
+                assessment["focused_predictions"] = (
+                    focused_predictions
+                )
+
+                decisive = [
+                    item
+                    for item in focused_predictions
+                    if max(
+                        item["nli"]["scores"]["entailment"],
+                        item["nli"]["scores"]["contradiction"],
+                    ) >= self.threshold
+                ]
+
+                labels = {
+                    item["nli"]["label"]
+                    for item in decisive
+                }
+
+                # Do not silently select one side when
+                # focused passages disagree.
+                if decisive and len(labels) == 1:
+                    best = max(
+                        decisive,
+                        key=lambda item: (
+                            item["nli"]["confidence"]
+                        ),
+                    )
+
+                    prediction = best["nli"]
+
+                    assessment["verification_text"] = (
+                        best["text"]
+                    )
+
+                    assessment["verification_scope"] = (
+                        "sentence"
+                    )
+
+            assessment["nli"] = prediction
+
+            if prediction.get("truncated", False):
+                assessment["assessment"] = "TRUNCATED"
+                assessments.append(assessment)
+                continue
+
+            scores = prediction["scores"]
+
+            entailment = scores["entailment"]
+            contradiction = scores["contradiction"]
+
+            max_support = max(max_support, entailment)
+            max_refutation = max(max_refutation, contradiction)
+
+            if entailment >= self.threshold:
+                assessment["assessment"] = "SUPPORTING"
+                supporting.append(assessment)
+            elif contradiction >= self.threshold:
+                assessment["assessment"] = "CONTRADICTING"
+                contradicting.append(assessment)
+            else:
+                assessment["assessment"] = "INCONCLUSIVE"
+
+            assessments.append(assessment)
+
+        verdict = self.decide(max_support, max_refutation)
+
+        return {
+            "claim": claim,
+            # CHANGE 5: Record the retrieval query
+            "retrieval_query": retrieval_query,
+            "verdict": verdict,
+            "threshold": self.threshold,
+            "max_support": max_support,
+            "max_refutation": max_refutation,
+            "candidate_count": len(candidates),
+            "retrieved_candidate_count": len(candidates),
+            "nli_attempts": nli_attempts,
+            "assessed_count": sum(
+                item["nli"] is not None
+                and item["assessment"] != "TRUNCATED"
+                for item in assessments
+            ),
+            "supporting_evidence": supporting,
+            "contradicting_evidence": contradicting,
+            "supporting_sources": sorted({
+                item["source_path"]
+                for item in supporting
+            }),
+            "contradicting_sources": sorted({
+                item["source_path"]
+                for item in contradicting
+            }),
+            "excluded_sources": sorted(excluded_sources),
+            "assessments": assessments,
+            "retrieval_errors": response.get("errors", []),
+            "verification_method": "separate_retrieval_context_nli",
+            "requires_human_review": True,
+            "latency_ms": (perf_counter() - start) * 1000,
+        }
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\corrective_verifier.py
+========================================
+
+from time import perf_counter
+
+from src.reasoning.claim_verifier import (
+    ClaimVerifier
+)
+
+from src.reasoning.query_reformulator import (
+    QueryReformulator
+)
+
+
+class CorrectiveVerifier:
+
+    def __init__(
+        self,
+        verifier=None,
+        reformulator=None,
+        max_attempts=4,
+        patience=2
+    ):
+
+        if max_attempts <= 0:
+            raise ValueError(
+                "max_attempts must be positive."
+            )
+
+        if patience <= 0:
+            raise ValueError(
+                "patience must be positive."
+            )
+
+        self.verifier = (
+            verifier
+            if verifier is not None
+            else ClaimVerifier()
+        )
+
+        self.reformulator = (
+            reformulator
+            if reformulator is not None
+            else QueryReformulator()
+        )
+
+        self.max_attempts = max_attempts
+
+        self.patience = patience
+
+    def verify(
+        self,
+        claim,
+        top_k=10,
+        candidate_k=30,
+        excluded_sources=None
+    ):
+
+        if not claim.strip():
+            raise ValueError(
+                "Claim cannot be empty."
+            )
+
+        if not 0 < top_k <= candidate_k:
+            raise ValueError(
+                "Invalid retrieval budget."
+            )
+
+        start = perf_counter()
+
+        variants = self.reformulator.generate(
+            claim
+        )
+
+        evidence_store = {}
+
+        history = []
+
+        errors = []
+
+        no_new_count = 0
+
+        max_support = 0.0
+
+        max_refutation = 0.0
+
+        conflict_checked = False
+
+        stop_reason = "query_variants_exhausted"
+
+        while variants and (
+            len(history) < self.max_attempts
+        ):
+
+            current_verdict = self.verifier.decide(
+
+                max_support,
+
+                max_refutation
+            )
+
+            # Preserve conflicting evidence.
+            if current_verdict == "CONFLICTING":
+
+                stop_reason = "conflict_detected"
+
+                break
+
+            # After a decisive result, perform
+            # one conflict-oriented search.
+            if current_verdict in {
+                "SUPPORTED",
+                "REFUTED"
+            }:
+
+                conflict_variants = [
+
+                    item
+
+                    for item in variants
+
+                    if item["strategy"]
+                    == "conflict_search"
+                ]
+
+                if (
+                    conflict_checked
+                    or not conflict_variants
+                ):
+
+                    stop_reason = (
+                        "decisive_evidence"
+                    )
+
+                    break
+
+                variant = conflict_variants[0]
+
+                variants.remove(variant)
+
+            else:
+
+                variant = variants.pop(0)
+
+            if (
+                variant["strategy"]
+                == "conflict_search"
+            ):
+
+                conflict_checked = True
+
+            attempt_number = len(history) + 1
+
+            try:
+
+                result = self.verifier.verify(
+
+                    claim,
+
+                    top_k=top_k,
+
+                    candidate_k=candidate_k,
+
+                    excluded_sources=excluded_sources,
+
+                    retrieval_query=variant["query"],
+
+                    excluded_chunks=set(
+                        evidence_store
+                    )
+                )
+
+            except (OSError, RuntimeError) as error:
+
+                errors.append({
+
+                    "attempt": attempt_number,
+
+                    "error": str(error)
+                })
+
+                history.append({
+
+                    "attempt": attempt_number,
+
+                    "strategy": variant["strategy"],
+
+                    "query": variant["query"],
+
+                    "status": "FAILED",
+
+                    "new_evidence": 0
+                })
+
+                continue
+
+            new_count = 0
+
+            for assessment in result[
+                "assessments"
+            ]:
+
+                chunk_id = assessment["chunk_id"]
+
+                if chunk_id not in evidence_store:
+
+                    evidence_store[chunk_id] = {
+
+                        **assessment,
+
+                        "retrieval_attempt":
+                            attempt_number,
+
+                        "retrieval_strategy":
+                            variant["strategy"]
+                    }
+
+                    new_count += 1
+
+            max_support = max(
+
+                max_support,
+
+                result["max_support"]
+            )
+
+            max_refutation = max(
+
+                max_refutation,
+
+                result["max_refutation"]
+            )
+
+            verdict = self.verifier.decide(
+
+                max_support,
+
+                max_refutation
+            )
+
+            history.append({
+
+                "attempt": attempt_number,
+
+                "strategy": variant["strategy"],
+
+                "query": variant["query"],
+
+                "status": "COMPLETED",
+
+                "new_evidence": new_count,
+
+                "total_evidence": len(
+                    evidence_store
+                ),
+
+                "max_support": max_support,
+
+                "max_refutation": max_refutation,
+
+                "verdict": verdict
+            })
+
+            errors.extend(
+                result.get(
+                    "retrieval_errors",
+                    []
+                )
+            )
+
+            if verdict == "CONFLICTING":
+
+                stop_reason = "conflict_detected"
+
+                break
+
+            if (
+                verdict in {
+                    "SUPPORTED",
+                    "REFUTED"
+                }
+                and conflict_checked
+            ):
+
+                stop_reason = "decisive_evidence"
+
+                break
+
+            if new_count == 0:
+
+                no_new_count += 1
+
+            else:
+
+                no_new_count = 0
+
+            if no_new_count >= self.patience:
+
+                stop_reason = "no_new_evidence"
+
+                break
+
+        else:
+
+            if len(history) >= self.max_attempts:
+
+                stop_reason = (
+                    "maximum_attempts_reached"
+                )
+
+        verdict = self.verifier.decide(
+
+            max_support,
+
+            max_refutation
+        )
+
+        evidence = list(
+            evidence_store.values()
+        )
+
+        supporting = [
+
+            item
+
+            for item in evidence
+
+            if item["assessment"]
+            == "SUPPORTING"
+        ]
+
+        contradicting = [
+
+            item
+
+            for item in evidence
+
+            if item["assessment"]
+            == "CONTRADICTING"
+        ]
+
+        abstained = verdict not in {
+
+            "SUPPORTED",
+
+            "REFUTED"
+        }
+
+        if verdict == "CONFLICTING":
+
+            message = (
+                "Supporting and contradicting "
+                "evidence were found. A definitive "
+                "conclusion cannot be established."
+            )
+
+        elif verdict == "INSUFFICIENT_EVIDENCE":
+
+            message = (
+                "Insufficient eligible evidence "
+                "was found within the retrieval "
+                "budget."
+            )
+
+        elif verdict == "SUPPORTED":
+
+            message = (
+                "Retrieved evidence supports "
+                "the claim under the automated "
+                "verification criteria."
+            )
+
+        else:
+
+            message = (
+                "Retrieved evidence contradicts "
+                "the claim under the automated "
+                "verification criteria."
+            )
+
+        return {
+
+            "claim": claim,
+
+            "verdict": verdict,
+
+            "abstained": abstained,
+
+            "message": message,
+
+            "attempt_count": len(history),
+
+            "max_attempts": self.max_attempts,
+
+            "stop_reason": stop_reason,
+
+            "conflict_checked": conflict_checked,
+
+            "unique_evidence_count": len(
+                evidence
+            ),
+
+            "max_support": max_support,
+
+            "max_refutation": max_refutation,
+
+            "supporting_evidence": supporting,
+
+            "contradicting_evidence": contradicting,
+
+            "evidence": evidence,
+
+            "attempt_history": history,
+
+            "errors": errors,
+
+            "requires_human_review": True,
+
+            "latency_ms": (
+                perf_counter() - start
+            ) * 1000
+        }
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\investigation_engine.py
+========================================
+
+from time import perf_counter
+
+from src.reasoning.multi_hop_retriever import (
+    MultiHopRetriever
+)
+
+from src.reasoning.evidence_aggregator import (
+    EvidenceAggregator
+)
+
+from src.reasoning.contradiction_detector import (
+    ContradictionDetector
+)
+
+from src.reasoning.claim_extractor import (
+    ClaimExtractor
+)
+
+from src.reasoning.corrective_verifier import (
+    CorrectiveVerifier
+)
+
+from src.reasoning.answer_generator import (
+    AnswerGenerator
+)
+
+
+class InvestigationEngine:
+
+    def __init__(
+        self,
+        retriever=None,
+        aggregator=None,
+        detector=None,
+        extractor=None,
+        verifier=None,
+        generator=None
+    ):
+
+        self.retriever = (
+            retriever or MultiHopRetriever()
+        )
+
+        self.aggregator = (
+            aggregator or EvidenceAggregator()
+        )
+
+        self.detector = (
+            detector or ContradictionDetector()
+        )
+
+        self.extractor = (
+            extractor or ClaimExtractor()
+        )
+
+        self.verifier = (
+            verifier or CorrectiveVerifier()
+        )
+
+        self.generator = (
+            generator or AnswerGenerator()
+        )
+
+    def investigate(
+        self,
+        query,
+        top_k_per_hop=5,
+        evidence_budget=10,
+        max_claims=3,
+        verification_top_k=5,
+        exclude_original_sources=True
+    ):
+
+        if not isinstance(query, str):
+            raise TypeError(
+                "Query must be a string."
+            )
+
+        if not query.strip():
+            raise ValueError(
+                "Query cannot be empty."
+            )
+
+        if min(
+            top_k_per_hop,
+            evidence_budget,
+            max_claims,
+            verification_top_k
+        ) <= 0:
+            raise ValueError(
+                "Budgets must be positive."
+            )
+
+        start = perf_counter()
+
+        timings = {}
+
+        # Stage 1: Multi-hop retrieval
+        stage_start = perf_counter()
+
+        investigation = self.retriever.search(
+            query,
+            top_k_per_hop=top_k_per_hop,
+            candidate_k=max(30, top_k_per_hop),
+            rerank_k=max(20, top_k_per_hop)
+        )
+
+        timings["retrieval_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 2: Evidence aggregation
+        stage_start = perf_counter()
+
+        aggregated = self.aggregator.aggregate(
+            investigation,
+            top_k=evidence_budget
+        )
+
+        timings["aggregation_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 3: Numerical contradiction detection
+        stage_start = perf_counter()
+
+        contradictions = self.detector.scan_measurements(
+            aggregated["structured_evidence"]
+        )
+
+        timings["contradiction_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 4: Candidate claim extraction
+        stage_start = perf_counter()
+
+        claims = self.extractor.extract(
+            query,
+            aggregated["evidence"],
+            max_claims=max_claims
+        )
+
+        timings["extraction_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 5: Independent corrective verification
+        stage_start = perf_counter()
+
+        verified_claims = []
+
+        for candidate in claims:
+
+            excluded_sources = set()
+
+            if exclude_original_sources:
+
+                excluded_sources = {
+                    item["source_path"]
+                    for item in candidate["origins"]
+                    if item.get("source_path")
+                }
+
+            try:
+
+                result = self.verifier.verify(
+                    candidate["claim"],
+                    top_k=verification_top_k,
+                    candidate_k=max(
+                        30,
+                        verification_top_k
+                    ),
+                    excluded_sources=excluded_sources
+                )
+
+            except (OSError, RuntimeError) as error:
+
+                result = {
+                    "claim": candidate["claim"],
+                    "verdict": "INSUFFICIENT_EVIDENCE",
+                    "abstained": True,
+                    "supporting_evidence": [],
+                    "contradicting_evidence": [],
+                    "errors": [str(error)]
+                }
+
+            verified_claims.append({
+                **result,
+                "claim_id": candidate["claim_id"],
+                "claim_score": candidate["claim_score"],
+                "original_sources": candidate["origins"]
+            })
+
+        timings["verification_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 6: Answer generation
+        stage_start = perf_counter()
+
+        answer = self.generator.generate(
+            query,
+            verified_claims,
+            contradictions
+        )
+
+        timings["generation_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        return {
+            **answer,
+            "investigation": investigation,
+            "aggregated_evidence": aggregated,
+            "contradictions": contradictions,
+            "candidate_claims": claims,
+            "verified_claims": verified_claims,
+            "timings": timings,
+            "total_latency_ms": (
+                perf_counter() - start
+            ) * 1000
+        }
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\multi_hop_retriever.py
+========================================
+
+from time import perf_counter
+
+from src.reasoning.query_decomposer import (
+    QueryDecomposer
+)
+
+from src.retrieval.investigation_retriever import (
+    InvestigationRetriever
+)
+
+
+class MultiHopRetriever:
+
+    def __init__(
+        self,
+        decomposer=None,
+        retriever=None
+    ):
+
+        self.decomposer = (
+            decomposer
+            if decomposer is not None
+            else QueryDecomposer()
+        )
+
+        self.retriever = (
+            retriever
+            if retriever is not None
+            else InvestigationRetriever()
+        )
+
+    @staticmethod
+    def build_step_query(step, plan):
+
+        query = step["query"]
+
+        constraints = plan[
+            "original_constraints"
+        ]
+
+        # Preserve geographical context.
+        for location in constraints["locations"]:
+
+            location = location.replace("_", " ")
+
+            if location.casefold() not in query.casefold():
+
+                query = (
+                    query.rstrip("?.")
+                    + f" in {location}?"
+                )
+
+        # Preserve dates unless the decomposer
+        # deliberately separated the years.
+        if plan["strategy"] != "TEMPORAL_COMPARISON":
+
+            for date in constraints["dates"]:
+
+                date_text = date["text"]
+
+                if date_text not in query:
+
+                    query += f" {date_text}"
+
+        return query
+
+    @staticmethod
+    def merge_evidence(evidence_store, results, step_id):
+
+        for result in results:
+
+            chunk_id = result["chunk_id"]
+
+            if chunk_id not in evidence_store:
+
+                evidence_store[chunk_id] = {
+
+                    **result,
+
+                    "supporting_steps": [],
+
+                    "step_retrievals": []
+                }
+
+            evidence = evidence_store[chunk_id]
+
+            if step_id not in evidence["supporting_steps"]:
+
+                evidence["supporting_steps"].append(
+                    step_id
+                )
+
+            evidence["step_retrievals"].append({
+
+                "step_id": step_id,
+
+                "score": result.get("score"),
+
+                "retrieval_method": result.get(
+                    "retrieval_method"
+                )
+            })
+
+    def search(
+        self,
+        query,
+        top_k_per_hop=5,
+        candidate_k=30,
+        rerank_k=20,
+        use_reranker=True,
+        use_structured=True
+    ):
+
+        if not (
+            0 < top_k_per_hop
+            <= rerank_k
+            <= candidate_k
+        ):
+
+            raise ValueError(
+                "Required: 0 < top_k_per_hop "
+                "<= rerank_k <= candidate_k"
+            )
+
+        start = perf_counter()
+
+        plan = self.decomposer.decompose(query)
+
+        evidence_store = {}
+
+        step_results = []
+
+        step_statuses = {}
+
+        total_retrieved = 0
+
+        for step in plan["steps"]:
+
+            step_id = step["step_id"]
+
+            step_query = self.build_step_query(
+                step,
+                plan
+            )
+
+            unresolved_dependencies = [
+
+                dependency
+
+                for dependency in step["depends_on"]
+
+                if step_statuses.get(dependency)
+                != "candidates_found"
+            ]
+
+            hop_start = perf_counter()
+
+            try:
+
+                response = self.retriever.search(
+
+                    step_query,
+
+                    top_k=top_k_per_hop,
+
+                    candidate_k=candidate_k,
+
+                    rerank_k=rerank_k,
+
+                    use_reranker=use_reranker,
+
+                    use_structured=use_structured,
+
+                    mode="adaptive"
+                )
+
+                textual = response["textual_results"]
+
+                structured = response.get(
+                    "structured_response"
+                )
+
+                structured_matches = [
+
+                    fact
+
+                    for fact in (
+                        structured or {}
+                    ).get("results", [])
+
+                    if fact.get("constraint_status")
+                    == "matched"
+                ]
+
+                status = (
+
+                    "candidates_found"
+
+                    if textual or structured_matches
+
+                    else "no_evidence"
+                )
+
+                errors = response.get("errors", [])
+
+            except (OSError, RuntimeError) as error:
+
+                textual = []
+
+                structured = None
+
+                structured_matches = []
+
+                status = "retrieval_failed"
+
+                errors = [str(error)]
+
+            total_retrieved += len(textual)
+
+            self.merge_evidence(
+                evidence_store,
+                textual,
+                step_id
+            )
+
+            step_statuses[step_id] = status
+
+            step_results.append({
+
+                "step_id": step_id,
+
+                "original_subquery": step["query"],
+
+                "executed_query": step_query,
+
+                "depends_on": step["depends_on"],
+
+                "unresolved_dependencies": (
+                    unresolved_dependencies
+                ),
+
+                "status": status,
+
+                "textual_results": textual,
+
+                "structured_response": structured,
+
+                "structured_match_count": len(
+                    structured_matches
+                ),
+
+                "errors": errors,
+
+                "latency_ms": (
+                    perf_counter() - hop_start
+                ) * 1000
+            })
+
+        evidence = list(
+            evidence_store.values()
+        )
+
+        evidence.sort(
+
+            key=lambda item: (
+
+                -len(item["supporting_steps"]),
+
+                item["chunk_id"]
+            )
+        )
+
+        completed_steps = sum(
+
+            step["status"] == "candidates_found"
+
+            for step in step_results
+        )
+
+        total_steps = len(step_results)
+
+        missing_steps = [
+
+            step["step_id"]
+
+            for step in step_results
+
+            if step["status"] != "candidates_found"
+        ]
+
+        return {
+
+            "query": query,
+
+            "plan": plan,
+
+            "step_results": step_results,
+
+            "evidence": evidence,
+
+            "total_steps": total_steps,
+
+            "completed_steps": completed_steps,
+
+            "missing_steps": missing_steps,
+
+            "total_retrieved": total_retrieved,
+
+            "unique_evidence_count": len(evidence),
+
+            "duplicate_count": (
+                total_retrieved - len(evidence)
+            ),
+
+            "candidate_coverage": (
+                completed_steps / total_steps
+                if total_steps
+                else 0.0
+            ),
+
+            "verification_status": "unverified",
+
+            "total_latency_ms": (
+                perf_counter() - start
+            ) * 1000
+        }
+
+========================================
+E:\AquaTrace-NLP\src\reasoning\verification_context.py
+========================================
+
+import re
+
+from src.retrieval.query_analyzer import (
+    QueryAnalyzer
+)
+
+
+class VerificationContext:
+
+    def __init__(self, analyzer=None):
+
+        self.analyzer = (
+            analyzer
+            if analyzer is not None
+            else QueryAnalyzer(
+                use_transformer=False
+            )
+        )
+
+    @staticmethod
+    def date_keys(dates):
+
+        return {
+            (date.get("date"), date.get("precision"))
+            for date in dates
+        }
+
+    def check(self, claim, evidence):
+
+        claim_analysis = self.analyzer.analyze(
+            claim
+        )
+
+        evidence_analysis = self.analyzer.analyze(
+            evidence
+        )
+
+        missing = {}
+
+        for field in ["parameters", "locations"]:
+
+            required = set(
+                claim_analysis[field]
+            )
+
+            available = set(
+                evidence_analysis[field]
+            )
+
+            absent = required - available
+
+            if absent:
+
+                missing[field] = sorted(absent)
+
+        required_dates = self.date_keys(
+            claim_analysis["dates"]
+        )
+
+        available_dates = self.date_keys(
+            evidence_analysis["dates"]
+        )
+
+        missing_dates = (
+            required_dates - available_dates
+        )
+
+        if missing_dates:
+
+            missing["dates"] = [
+                list(date)
+                for date in missing_dates
+            ]
+
+        # Conservative baseline:
+        # defer claims containing explicit numbers
+        # other than recognized dates.
+        remaining = claim
+
+        for date in claim_analysis["dates"]:
+
+            remaining = remaining.replace(
+                date["text"],
+                ""
+            )
+
+        quantitative = bool(
+
+            re.search(
+                r"\d",
+                remaining
+            )
+        )
+
+        if quantitative:
+
+            return {
+
+                "eligible": False,
+
+                "reason": (
+                    "Structured numerical "
+                    "verification required."
+                ),
+
+                "missing_context": missing
+            }
+
+        if missing:
+
+            return {
+
+                "eligible": False,
+
+                "reason": (
+                    "Required context not found."
+                ),
+
+                "missing_context": missing
+            }
+
+        return {
+
+            "eligible": True,
+
+            "reason": (
+                "Basic context checks passed."
+            ),
+
+            "missing_context": {}
+        }
+
+========================================
+E:\AquaTrace-NLP\src\retrieval\query_constraints.py
+========================================
+
+import re
+
+from src.retrieval.query_analyzer import QueryAnalyzer
+
+from src.language_understanding.unit_normalizer import (
+    convert_to_canonical
+)
+
+
+OPERATOR_MAP = {
+    "less than": "<",
+    "below": "<",
+    "under": "<",
+    "greater than": ">",
+    "above": ">",
+    "at most": "<=",
+    "at least": ">=",
+    "equal to": "=",
+    "<=": "<=",
+    ">=": ">=",
+    "<": "<",
+    ">": ">",
+    "=": "=",
+    "≤": "<=",
+    "≥": ">="
+}
+
+
+NUMBER_PATTERN = re.compile(
+    r"(?P<operator>"
+    r"less than|below|under|greater than|above|"
+    r"at most|at least|equal to|<=|>=|≤|≥|<|>|="
+    r")\s*"
+    r"(?P<value>[+-]?\d+(?:\.\d+)?)\s*"
+    r"(?P<unit>"
+    r"mg/L|µg/L|μg/L|ug/L|ng/L|g/L|"
+    r"NTU|°C|°F|%|K"
+    r")(?![\w/])",
+    re.IGNORECASE
+)
+
+
+class QueryConstraintExtractor:
+
+    def __init__(self):
+
+        self.analyzer = QueryAnalyzer(
+            use_transformer=False
+        )
+
+    def extract(self, query):
+
+        analysis = self.analyzer.analyze(query)
+
+        numerical_constraints = []
+
+        for match in NUMBER_PATTERN.finditer(query):
+
+            operator = OPERATOR_MAP[
+                match.group("operator").lower()
+            ]
+
+            value = float(
+                match.group("value")
+            )
+
+            unit = match.group("unit")
+
+            normalized_value, normalized_unit = (
+                convert_to_canonical(
+                    value,
+                    unit
+                )
+            )
+
+            numerical_constraints.append({
+
+                "operator": operator,
+
+                "value": value,
+
+                "unit": unit,
+
+                "normalized_value": normalized_value,
+
+                "normalized_unit": normalized_unit
+            })
+
+        years = sorted({
+
+            int(date["date"][:4])
+
+            for date in analysis["dates"]
+        })
+
+        year_range = None
+
+        # Detect explicit year ranges.
+        range_match = re.search(
+            r"\b(?:between|from)\s+"
+            r"((?:19|20)\d{2})\s+"
+            r"(?:and|to)\s+"
+            r"((?:19|20)\d{2})\b",
+            query,
+            re.IGNORECASE
+        )
+
+        if range_match:
+
+            start = int(range_match.group(1))
+
+            end = int(range_match.group(2))
+
+            year_range = [
+                min(start, end),
+                max(start, end)
+            ]
+
+        return {
+
+            "query": query,
+
+            "parameters": analysis["parameters"],
+
+            "locations": analysis["locations"],
+
+            "dates": analysis["dates"],
+
+            "years": years,
+
+            "year_range": year_range,
+
+            "numerical_constraints": (
+                numerical_constraints
+            ),
+
+            "primary_intent": (
+                analysis["primary_intent"]
+            )
+        }
+
+========================================
+E:\AquaTrace-NLP\src\retrieval\reranker.py
+========================================
+
+import math
+import time
+
+import torch
+
+from sentence_transformers import CrossEncoder
+
+
+class CrossEncoderReranker:
+
+    def __init__(
+        self,
+        model_name="cross-encoder/ms-marco-MiniLM-L-6-v2",
+        batch_size=8,
+        device=None,
+        model=None
+    ):
+
+        if batch_size <= 0:
+            raise ValueError(
+                "batch_size must be positive."
+            )
+
+        self.model_name = model_name
+
+        self.batch_size = batch_size
+
+        self.device = (
+            device
+            if device is not None
+            else (
+                "cuda"
+                if torch.cuda.is_available()
+                else "cpu"
+            )
+        )
+
+        self.model = (
+            model
+            if model is not None
+            else CrossEncoder(
+                model_name,
+                device=self.device,
+                max_length=512
+            )
+        )
+
+    def rerank(
+        self,
+        query,
+        candidates,
+        top_k=5
+    ):
+
+        if not query.strip():
+            raise ValueError(
+                "Query cannot be empty."
+            )
+
+        if top_k <= 0:
+            raise ValueError(
+                "top_k must be positive."
+            )
+
+        if not candidates:
+            return []
+
+        start = time.perf_counter()
+
+        pairs = [
+
+            (query, candidate["text"])
+
+            for candidate in candidates
+        ]
+
+        scores = self.model.predict(
+
+            pairs,
+
+            batch_size=self.batch_size,
+
+            show_progress_bar=False,
+
+            activation_fn=torch.nn.Identity(),
+
+            convert_to_numpy=True
+        )
+
+        if len(scores) != len(candidates):
+
+            raise ValueError(
+                "Unexpected number of model scores."
+            )
+
+        ranked = []
+
+        for candidate, score in zip(
+            candidates,
+            scores
+        ):
+
+            score = float(score)
+
+            if not math.isfinite(score):
+
+                raise ValueError(
+                    "Non-finite reranking score."
+                )
+
+            ranked.append({
+
+                **candidate,
+
+                "previous_rank": candidate.get(
+                    "fusion_rank"
+                ),
+
+                "previous_score": candidate.get(
+                    "score"
+                ),
+
+                "reranker_score": score,
+
+                "reranker_model": self.model_name,
+
+                "retrieval_method": "cross_encoder"
+            })
+
+        ranked.sort(
+
+            key=lambda item: (
+                -item["reranker_score"],
+                item["chunk_id"]
+            )
+        )
+
+        elapsed_ms = (
+            time.perf_counter() - start
+        ) * 1000
+
+        results = ranked[:top_k]
+
+        for rank, result in enumerate(
+            results,
+            start=1
+        ):
+
+            result["reranker_rank"] = rank
+
+            result["score"] = (
+                result["reranker_score"]
+            )
+
+            result["reranking_ms"] = elapsed_ms
+
+        return results
