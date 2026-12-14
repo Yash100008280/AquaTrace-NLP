@@ -1,0 +1,504 @@
+
+class AnswerGenerator:
+
+    def generate(
+        self,
+        query,
+        verified_claims,
+        contradictions=None
+    ):
+
+        citations = {}
+
+        findings = {
+            "SUPPORTED": [],
+            "REFUTED": [],
+            "CONFLICTING": [],
+            "INSUFFICIENT_EVIDENCE": []
+        }
+
+        def register_citation(evidence):
+
+            key = (
+                evidence.get("source_path"),
+                evidence.get("chunk_id"),
+                evidence.get("text")
+            )
+
+            if key not in citations:
+
+                citations[key] = {
+                    "citation_id": (
+                        f"E{len(citations) + 1}"
+                    ),
+                    "chunk_id": evidence.get(
+                        "chunk_id"
+                    ),
+                    "source_path": evidence.get(
+                        "source_path"
+                    ),
+                    "locator": evidence.get(
+                        "locator"
+                    ),
+                    "text": evidence.get("text")
+                }
+
+            return citations[key]["citation_id"]
+
+        for result in verified_claims:
+
+            support_ids = list(dict.fromkeys(
+                register_citation(item)
+                for item in result.get(
+                    "supporting_evidence", []
+                )
+            ))
+
+            refutation_ids = list(dict.fromkeys(
+                register_citation(item)
+                for item in result.get(
+                    "contradicting_evidence", []
+                )
+            ))
+
+            verdict = result["verdict"]
+
+            # Never present a decisive finding
+            # without its corresponding evidence.
+            if (
+                verdict == "SUPPORTED"
+                and not support_ids
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            if (
+                verdict == "REFUTED"
+                and not refutation_ids
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            if (
+                verdict == "CONFLICTING"
+                and not (
+                    support_ids and refutation_ids
+                )
+            ):
+                verdict = "INSUFFICIENT_EVIDENCE"
+
+            finding = {
+                "claim": result["claim"],
+                "verdict": verdict,
+                "supporting_citations": support_ids,
+                "contradicting_citations": refutation_ids,
+                "max_support": result.get(
+                    "max_support", 0.0
+                ),
+                "max_refutation": result.get(
+                    "max_refutation", 0.0
+                ),
+                "attempt_count": result.get(
+                    "attempt_count", 1
+                ),
+                "errors": result.get("errors", [])
+            }
+
+            findings[verdict].append(finding)
+
+        lines = [
+            "# AquaTrace Investigation Report",
+            "",
+            f"Question: {query}",
+            ""
+        ]
+
+        sections = [
+            ("SUPPORTED", "Supported findings"),
+            ("REFUTED", "Refuted candidate claims"),
+            ("CONFLICTING", "Conflicting evidence"),
+            (
+                "INSUFFICIENT_EVIDENCE",
+                "Unresolved claims"
+            )
+        ]
+
+        def format_citations(ids):
+
+            return " ".join(
+                f"[{citation}]" for citation in ids
+            )
+
+        for verdict, heading in sections:
+
+            lines.append(f"## {heading}")
+            lines.append("")
+
+            if not findings[verdict]:
+
+                lines.append(
+                    "No findings in this category."
+                )
+
+            for item in findings[verdict]:
+
+                claim = item["claim"]
+
+                support = format_citations(
+                    item["supporting_citations"]
+                )
+
+                refutation = format_citations(
+                    item["contradicting_citations"]
+                )
+
+                if verdict == "SUPPORTED":
+
+                    lines.append(
+                        f"- {claim} {support}"
+                    )
+
+                elif verdict == "REFUTED":
+
+                    lines.append(
+                        f'- Evidence contradicts '
+                        f'the claim "{claim}" '
+                        f'{refutation}'
+                    )
+
+                elif verdict == "CONFLICTING":
+
+                    lines.append(
+                        f'- Unresolved conflict: "{claim}"'
+                    )
+
+                    lines.append(
+                        f"  Supporting: {support}"
+                    )
+
+                    lines.append(
+                        f"  Contradicting: {refutation}"
+                    )
+
+                else:
+
+                    lines.append(
+                        f'- Could not establish: "{claim}"'
+                    )
+
+            lines.append("")
+
+        conflicts = (
+            contradictions or {}
+        ).get("potential_conflicts", [])
+
+        lines.extend([
+            "## Potential numerical conflicts",
+            ""
+        ])
+
+        if conflicts:
+
+            for conflict in conflicts:
+
+                lines.append(
+                    f"- Facts {conflict.get('fact_a')} "
+                    f"and {conflict.get('fact_b')}: "
+                    f"{conflict.get('reason')}"
+                )
+
+        else:
+
+            lines.append(
+                "No potential numerical conflicts "
+                "were detected among the examined facts."
+            )
+
+        lines.extend([
+            "",
+            "## Inferred relationships",
+            "",
+            "No automatically verified multi-hop "
+            "inferences are asserted.",
+            "",
+            "## Sources",
+            ""
+        ])
+
+        for citation in citations.values():
+
+            lines.append(
+                f"[{citation['citation_id']}] "
+                f"{citation['source_path']} | "
+                f"{citation['locator']}"
+            )
+
+        abstained = not bool(
+            findings["SUPPORTED"]
+        )
+
+        if abstained:
+
+            lines.extend([
+                "",
+                "## Conclusion",
+                "",
+                "Insufficient verified supporting "
+                "evidence to provide a definitive answer."
+            ])
+
+        lines.extend([
+            "",
+            "Automated evidence assessment. "
+            "Scientific conclusions require human review."
+        ])
+
+        return {
+            "query": query,
+            "answer": "\n".join(lines),
+            "findings": findings,
+            "citations": list(citations.values()),
+            "citation_count": len(citations),
+            "supported_count": len(
+                findings["SUPPORTED"]
+            ),
+            "abstained": abstained,
+            "requires_human_review": True
+        }
+import re
+from time import perf_counter
+
+from src.reasoning.answer_generator import AnswerGenerator
+from src.reasoning.claim_extractor import ClaimExtractor
+from src.reasoning.claim_verifier import ClaimVerifier
+from src.reasoning.contradiction_detector import ContradictionDetector
+from src.reasoning.corrective_verifier import CorrectiveVerifier
+from src.reasoning.evidence_aggregator import EvidenceAggregator
+from src.reasoning.multi_hop_retriever import MultiHopRetriever
+from src.reasoning.structured_answer import StructuredAnswerGenerator
+from src.retrieval.query_constraints import QueryConstraintExtractor
+from src.retrieval.structured_retriever import StructuredRetriever
+
+
+class InvestigationEngine:
+
+    def __init__(
+        self,
+        retriever=None,
+        aggregator=None,
+        detector=None,
+        extractor=None,
+        verifier=None,
+        generator=None,
+    ):
+        self.retriever = retriever or MultiHopRetriever()
+        self.aggregator = aggregator or EvidenceAggregator()
+        self.detector = detector or ContradictionDetector()
+        self.extractor = extractor or ClaimExtractor()
+
+        self.verifier = (
+            verifier
+            if verifier is not None
+            else CorrectiveVerifier(
+                verifier=ClaimVerifier(
+                    retriever=self.retriever.retriever
+                )
+            )
+        )
+
+        self.generator = generator or AnswerGenerator()
+
+        self.structured_retriever = StructuredRetriever()
+        self.structured_generator = StructuredAnswerGenerator()
+        self.constraint_extractor = QueryConstraintExtractor()
+
+    def investigate(
+        self,
+        query,
+        top_k_per_hop=5,
+        evidence_budget=10,
+        max_claims=3,
+        verification_top_k=5,
+        exclude_original_sources=True,
+    ):
+        if not isinstance(query, str):
+            raise TypeError("Query must be a string.")
+
+        if not query.strip():
+            raise ValueError("Query cannot be empty.")
+
+        if min(
+            top_k_per_hop,
+            evidence_budget,
+            max_claims,
+            verification_top_k,
+        ) <= 0:
+            raise ValueError("Budgets must be positive.")
+
+        start = perf_counter()
+        timings = {}
+
+        constraints = self.constraint_extractor.extract(query)
+
+        measurement_query = (
+            bool(constraints["parameters"])
+            and (
+                bool(constraints["numerical_constraints"])
+                or (
+                    bool(constraints["years"])
+                    and bool(re.search(
+                        r"\b(?:measurements?|concentrations?|readings?|levels?)\b",
+                        query,
+                        re.IGNORECASE,
+                    ))
+                )
+            )
+            and not re.search(
+                r"\b(?:why|how|compare|trend|average|mean|"
+                r"maximum|minimum|cause|effect|change)\b",
+                query,
+                re.IGNORECASE,
+            )
+        )
+
+        if measurement_query:
+            response = self.structured_retriever.search(
+                query,
+                top_k=100,
+                include_unknown=False,
+            )
+
+            answer = self.structured_generator.generate(
+                query,
+                response,
+            )
+
+            claims = []
+        else:
+            answer = None
+
+        # Stage 1: Multi-hop retrieval
+        stage_start = perf_counter()
+
+        investigation = self.retriever.search(
+            query,
+            top_k_per_hop=top_k_per_hop,
+            candidate_k=max(30, top_k_per_hop),
+            rerank_k=max(20, top_k_per_hop),
+        )
+
+        timings["retrieval_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 2: Evidence aggregation
+        stage_start = perf_counter()
+
+        aggregated = self.aggregator.aggregate(
+            investigation,
+            top_k=evidence_budget,
+        )
+
+        timings["aggregation_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 3: Numerical contradiction detection
+        stage_start = perf_counter()
+
+        contradictions = self.detector.scan_measurements(
+            aggregated["structured_evidence"]
+        )
+
+        timings["contradiction_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 4: Candidate claim extraction
+        stage_start = perf_counter()
+
+        claims = (
+            []
+            if measurement_query
+            else self.extractor.extract(
+                query,
+                aggregated["evidence"],
+                max_claims=max_claims,
+            )
+        )
+
+        timings["extraction_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 5: Independent corrective verification
+        stage_start = perf_counter()
+
+        verified_claims = []
+
+        for candidate in claims:
+            excluded_sources = set()
+
+            if exclude_original_sources:
+                excluded_sources = {
+                    item["source_path"]
+                    for item in candidate["origins"]
+                    if item.get("source_path")
+                }
+
+            try:
+                result = self.verifier.verify(
+                    candidate["claim"],
+                    top_k=verification_top_k,
+                    candidate_k=max(
+                        30,
+                        verification_top_k,
+                    ),
+                    excluded_sources=excluded_sources,
+                )
+
+            except (OSError, RuntimeError) as error:
+                result = {
+                    "claim": candidate["claim"],
+                    "verdict": "INSUFFICIENT_EVIDENCE",
+                    "abstained": True,
+                    "supporting_evidence": [],
+                    "contradicting_evidence": [],
+                    "errors": [str(error)],
+                }
+
+            verified_claims.append({
+                **result,
+                "claim_id": candidate["claim_id"],
+                "claim_score": candidate["claim_score"],
+                "original_sources": candidate["origins"],
+            })
+
+        timings["verification_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        # Stage 6: Answer generation
+        stage_start = perf_counter()
+
+        if answer is None:
+            answer = self.generator.generate(
+                query,
+                verified_claims,
+                contradictions,
+            )
+
+        timings["generation_ms"] = (
+            perf_counter() - stage_start
+        ) * 1000
+
+        return {
+            **answer,
+            "investigation": investigation,
+            "aggregated_evidence": aggregated,
+            "contradictions": contradictions,
+            "candidate_claims": claims,
+            "verified_claims": verified_claims,
+            "timings": timings,
+            "total_latency_ms": (
+                perf_counter() - start
+            ) * 1000,
+        }
