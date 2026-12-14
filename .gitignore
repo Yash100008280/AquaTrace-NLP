@@ -55,3 +55,20 @@ huggingface_cache/
 *.log
 .DS_Store
 Thumbs.db
+
+data/scientific_papers.csv
+data/scientific_papers_backup.csv
+data/paper_download_manifest.csv
+
+data/labeled/scientific_annotations.csv
+# Expanded dataset intermediate artifacts
+data/labeled/annotation_batches/
+data/labeled/scientific_*.csv
+!data/labeled/scientific_training_candidates.csv
+
+# Intermediate annotation evaluation
+outputs/evaluation/annotation/
+
+# Prediction exports containing duplicated source text
+outputs/evaluation/expanded/*/*_predictions.csv
+

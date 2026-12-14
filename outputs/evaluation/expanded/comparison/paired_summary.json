@@ -1,0 +1,10 @@
+{
+    "test_samples": 73,
+    "both_correct": 38,
+    "only_tfidf_correct": 11,
+    "only_distilbert_correct": 12,
+    "both_wrong": 12,
+    "identical_test_samples": true,
+    "annotation_type": "AI_PROPOSED",
+    "human_verified": false
+}
