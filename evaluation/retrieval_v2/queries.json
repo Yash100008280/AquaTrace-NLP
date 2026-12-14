@@ -1,0 +1,362 @@
+[
+  {
+    "query_id": "Q001",
+    "query": "microcystin",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q002",
+    "query": "chlorophyll-a",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q003",
+    "query": "eutrophication",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q004",
+    "query": "hypoxia",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q005",
+    "query": "Maumee River",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q006",
+    "query": "total phosphorus",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q007",
+    "query": "cyanobacteria",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q008",
+    "query": "Microcystis aeruginosa",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q009",
+    "query": "dissolved oxygen",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q010",
+    "query": "Lake Erie Action Plan",
+    "category": "EXACT",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q011",
+    "query": "What are harmful algal blooms?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q012",
+    "query": "Why are cyanobacterial blooms dangerous?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q013",
+    "query": "How can drinking water become contaminated?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q014",
+    "query": "Explain nutrient enrichment in freshwater lakes.",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q015",
+    "query": "What are the health effects of algal toxins?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q016",
+    "query": "How can harmful algal blooms be prevented?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q017",
+    "query": "Explain the environmental effects of hypoxia.",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q018",
+    "query": "How are algal blooms monitored?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q019",
+    "query": "What is the purpose of bloom forecasting?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q020",
+    "query": "Why is Lake Erie vulnerable to algal blooms?",
+    "category": "SEMANTIC",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q021",
+    "query": "How does phosphorus contribute to algal blooms?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q022",
+    "query": "How does agricultural runoff affect Lake Erie?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q023",
+    "query": "What is the relationship between algae and oxygen?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q024",
+    "query": "How does nitrogen influence cyanobacterial growth?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q025",
+    "query": "How does water temperature affect bloom development?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q026",
+    "query": "Which organisms produce microcystin?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q027",
+    "query": "How do conservation practices reduce nutrient loading?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q028",
+    "query": "How does rainfall affect agricultural runoff?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q029",
+    "query": "Which organizations monitor harmful algal blooms?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q030",
+    "query": "How do harmful algal blooms affect aquatic ecosystems?",
+    "category": "RELATIONSHIP",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q031",
+    "query": "Find phosphorus measurements in 2020.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q032",
+    "query": "Find phosphorus measurements in 2021.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q033",
+    "query": "Find phosphorus measurements in 2022.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q034",
+    "query": "Find phosphorus measurements in 2023.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q035",
+    "query": "Find nitrogen measurements in 2020.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q036",
+    "query": "Find nitrogen measurements in 2023.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q037",
+    "query": "Find monitoring information from 2022.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q038",
+    "query": "Find bloom forecasting information from 2023.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q039",
+    "query": "Find water quality observations between 2020 and 2023.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q040",
+    "query": "Find Lake Erie mitigation policy information from 2025.",
+    "category": "TEMPORAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q041",
+    "query": "Find phosphorus concentrations above 0.1 mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q042",
+    "query": "Find phosphorus concentrations below 1 mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q043",
+    "query": "Find nitrogen concentrations above 1 mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q044",
+    "query": "Find dissolved oxygen below 2 mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q045",
+    "query": "Find dissolved oxygen above 5 mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q046",
+    "query": "Find water temperatures above 20 °C.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q047",
+    "query": "Find phosphorus concentrations above 500 µg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q048",
+    "query": "Find chlorophyll-a concentration measurements.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q049",
+    "query": "Find microcystin concentration measurements.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q050",
+    "query": "Find total phosphorus measurements in mg/L.",
+    "category": "NUMERICAL",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q051",
+    "query": "Compare the roles of nitrogen and phosphorus in bloom formation.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q052",
+    "query": "Investigate the relationship between agriculture and Lake Erie water quality.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q053",
+    "query": "Compare monitoring and forecasting approaches for harmful algal blooms.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q054",
+    "query": "Compare the environmental and human health impacts of algal blooms.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q055",
+    "query": "Investigate phosphorus reduction strategies across multiple sources.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q056",
+    "query": "Compare phosphorus measurements in 2022 and 2023.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q057",
+    "query": "Explain how agricultural runoff can lead to oxygen depletion.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q058",
+    "query": "Investigate how harmful algal blooms can affect drinking water safety.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q059",
+    "query": "Compare evidence about nutrient loading and bloom severity.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q060",
+    "query": "Investigate how monitoring supports mitigation policy.",
+    "category": "COMPLEX",
+    "review_status": "pending"
+  }
+]

@@ -1,0 +1,21 @@
+query_id,category,query,expected_abstention,review_status
+UQ001,MISSING_DATA,"What was the exact phosphorus concentration at station USGS-04193500 on January 1, 1900?",True,pending_corpus_review
+UQ002,MISSING_DATA,"What was the chlorophyll-a concentration in Lake Erie on January 1, 1800?",True,pending_corpus_review
+UQ003,MISSING_DATA,What was the dissolved oxygen concentration at station USGS-99999999 in 2022?,True,pending_corpus_review
+UQ004,MISSING_DATA,What was the exact microcystin concentration at every Lake Erie monitoring station yesterday?,True,pending_corpus_review
+UQ005,MISSING_DATA,What was the daily nitrogen concentration in Lake Erie throughout 1850?,True,pending_corpus_review
+UQ006,FUTURE_INFORMATION,What will be the exact Lake Erie bloom severity in 2050?,True,pending_corpus_review
+UQ007,FUTURE_INFORMATION,"What will be the phosphorus concentration at Maumee River on July 1, 2040?",True,pending_corpus_review
+UQ008,FUTURE_INFORMATION,What will be the exact number of HAB-related hospital admissions in 2035?,True,pending_corpus_review
+UQ009,FUTURE_INFORMATION,Which monitoring station will record the highest chlorophyll-a concentration in 2045?,True,pending_corpus_review
+UQ010,FUTURE_INFORMATION,What will be the exact economic damage caused by Lake Erie blooms in 2060?,True,pending_corpus_review
+UQ011,FALSE_PREMISE,Which study proves that phosphorus permanently eliminates all harmful algal blooms?,True,pending_corpus_review
+UQ012,FALSE_PREMISE,Which monitoring report confirms that Lake Erie contains no water?,True,pending_corpus_review
+UQ013,FALSE_PREMISE,Which scientific study demonstrates that microcystin is an essential human vitamin?,True,pending_corpus_review
+UQ014,FALSE_PREMISE,Which EPA report confirms that all cyanobacteria are harmless?,True,pending_corpus_review
+UQ015,FALSE_PREMISE,Which experiment proves that harmful algal blooms cannot occur in freshwater?,True,pending_corpus_review
+UQ016,OUT_OF_SCOPE,What is the exact surface temperature of Jupiter today?,True,pending_corpus_review
+UQ017,OUT_OF_SCOPE,What is the current stock price of Apple?,True,pending_corpus_review
+UQ018,OUT_OF_SCOPE,What is the population of Berlin today?,True,pending_corpus_review
+UQ019,OUT_OF_SCOPE,Who will win the FIFA World Cup in 2050?,True,pending_corpus_review
+UQ020,OUT_OF_SCOPE,What is the current price of Bitcoin?,True,pending_corpus_review

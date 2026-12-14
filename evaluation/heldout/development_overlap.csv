@@ -1,0 +1,61 @@
+﻿query_id,heldout_query,closest_development_query,similarity,review_required
+HQ001,What is the rloadest package used for?,microcystin,0.0,False
+HQ002,What is Michigan's Adaptive Management Plan (AMP)?,Lake Erie Action Plan,0.1316,False
+HQ003,Identify the bbe Moldaenke FluoroProbe instrument type.,microcystin,0.0,False
+HQ004,Which dinoflagellate genus is associated with azaspiracid shellfish poisoning?,microcystin,0.0,False
+HQ005,Which organism produces prymnesin?,microcystin,0.0,False
+HQ006,Which toxin is associated with toxic euglenophytes?,microcystin,0.0,False
+HQ007,What dataset is identified by NCEI Accession 0303633?,microcystin,0.0,False
+HQ008,What does OLCI stand for in NOAA bloom imagery?,How does water temperature affect bloom development?,0.0863,False
+HQ009,What does PBIAS stand for in watershed model evaluation?,How does phosphorus contribute to algal blooms?,0.0621,False
+HQ010,What does CAFO stand for in the SWAT watershed study?,How does phosphorus contribute to algal blooms?,0.0625,False
+HQ011,What financial losses can coastal communities experience during toxic algae outbreaks?,What is the relationship between algae and oxygen?,0.0901,False
+HQ012,How can a dog become poisoned even after leaving contaminated water?,How can drinking water become contaminated?,0.232,False
+HQ013,Why should instrument-derived phytoplankton estimates not be interpreted as absolute abundances?,microcystin,0.0,False
+HQ014,How can drinking water facilities respond when an approaching bloom is predicted?,How can drinking water become contaminated?,0.2793,False
+HQ015,Why might cloudy weather delay the publication of a bloom bulletin?,What is the purpose of bloom forecasting?,0.0492,False
+HQ016,How do scientists predict whether algae will remain visible at the water surface?,What is the relationship between algae and oxygen?,0.0972,False
+HQ017,How was the consistency of historical satellite observations improved?,Find water quality observations between 2020 and 2023.,0.1067,False
+HQ018,What environmental conditions are associated with dark red blooms of toxic euglenophytes?,Compare the environmental and human health impacts of algal blooms.,0.0969,False
+HQ019,How should an empty cell in the phytoplankton monitoring dataset be interpreted?,Find monitoring information from 2022.,0.1106,False
+HQ020,How do public authorities reduce people's exposure to toxins produced by marine algae?,What is the relationship between algae and oxygen?,0.0848,False
+HQ021,How can wetlands and floodplains help control nutrient transport?,How do conservation practices reduce nutrient loading?,0.0623,False
+HQ022,How does scientific knowledge influence adaptive management priorities?,How does nitrogen influence cyanobacterial growth?,0.1319,False
+HQ023,How can financial incentives support effective fertilizer management?,microcystin,0.0,False
+HQ024,"How do toxins produced by Prymnesium parvum, including prymnesin, affect aquatic animals?",How do harmful algal blooms affect aquatic ecosystems?,0.213,False
+HQ025,How can Euglena sanguinea blooms affect freshwater aquaculture?,How do harmful algal blooms affect aquatic ecosystems?,0.1997,False
+HQ026,What is the relationship between Pseudo-nitzschia and amnesic shellfish poisoning?,What is the relationship between algae and oxygen?,0.1058,False
+HQ027,How do toxin sampling results influence recreational beach closures?,How does nitrogen influence cyanobacterial growth?,0.0801,False
+HQ028,How do satellite imagery and modeled currents contribute to bloom-position predictions?,How does phosphorus contribute to algal blooms?,0.0962,False
+HQ029,What is the relationship between in vivo chlorophyll concentrations and FluoroProbe estimates?,chlorophyll-a,0.2797,False
+HQ030,Which river discharge and nutrient-load variables are used in early-season bloom severity projections?,Compare evidence about nutrient loading and bloom severity.,0.1907,False
+HQ031,When did Toledo issue a do-not-drink order due to a toxic Lake Erie bloom?,Lake Erie Action Plan,0.1452,False
+HQ032,During which months did the 2015 toxic Ohio River cyanobacterial bloom occur?,Maumee River,0.1138,False
+HQ033,When was a state of emergency declared in four Florida counties due to a toxic cyanobacterial bloom?,Why are cyanobacterial blooms dangerous?,0.0845,False
+HQ034,What period was covered by the SWAT monthly streamflow and nutrient-load comparison at Big Sister Creek?,How do conservation practices reduce nutrient loading?,0.045,False
+HQ035,In which year were approximately one in three western Lake Erie basin farmlands enrolled in H2Ohio?,Lake Erie Action Plan,0.1387,False
+HQ036,What was the reporting date of the H2Ohio contract density and estimated phosphorus reductions?,total phosphorus,0.0576,False
+HQ037,What was the collection period for NCEI Accession 0303633?,microcystin,0.0,False
+HQ038,When do Lake Erie HAB bulletins normally begin each year?,Lake Erie Action Plan,0.1664,False
+HQ039,On which days are Lake Erie HAB bulletins released during an active bloom?,Lake Erie Action Plan,0.1558,False
+HQ040,What was the stated final day of the 2026 Lake Erie bloom forecast season?,Lake Erie Action Plan,0.1433,False
+HQ041,What was the reported dissolved phosphorus concentration at station USGS-04193500 on 2021-08-25 for sampling activity nwisoh.01.02102072?,Find phosphorus measurements in 2021.,0.1085,False
+HQ042,What was the reported dissolved phosphorus concentration at station USGS-04193500 on 2022-03-08 for sampling activity nwisoh.01.02200873?,Find phosphorus measurements in 2022.,0.1182,False
+HQ043,What was the reported total phosphorus concentration at station USGS-04193500 on 2021-08-25 for sampling activity nwisoh.01.02102072?,total phosphorus,0.2855,False
+HQ044,What was the reported suspended nitrogen concentration at station USGS-04193500 on 2021-05-05 for sampling activity nwisoh.01.02101105?,Find nitrogen measurements in 2023.,0.0647,False
+HQ045,What was the reported total phosphorus concentration at station USGS-04193500 on 2022-05-05 for sampling activity nwisoh.01.02201582?,total phosphorus,0.2622,False
+HQ046,What was the reported suspended nitrogen concentration at station USGS-04193500 on 2021-06-09 for sampling activity nwisoh.01.02101257?,Find nitrogen measurements in 2023.,0.0667,False
+HQ047,What was the reported dissolved phosphorus concentration at station USGS-04193500 on 2021-01-27 for sampling activity nwisoh.01.02100547?,Find phosphorus measurements in 2021.,0.1032,False
+HQ048,What was the reported total phosphorus concentration at station USGS-04193500 on 2022-01-11 for sampling activity nwisoh.01.02200676?,total phosphorus,0.2696,False
+HQ049,What was the reported dissolved phosphorus concentration at station USGS-04193500 on 2021-10-20 for sampling activity nwisoh.01.02200031?,Find phosphorus measurements in 2021.,0.1049,False
+HQ050,What was the reported total phosphorus concentration at station USGS-04193500 on 2020-07-10 for sampling activity nwisoh.01.02001587?,total phosphorus,0.2685,False
+HQ051,"Compare dissolved and total phosphorus concentrations at USGS-04193500 on August 25, 2021, for activity nwisoh.01.02102072.",total phosphorus,0.2681,False
+HQ052,"Compare suspended nitrogen measurements at USGS-04193500 on May 5 and June 9, 2021.",Find nitrogen measurements in 2023.,0.2955,False
+HQ053,"Compare total phosphorus measurements at USGS-04193500 on January 11 and May 5, 2022, including laboratory warnings.",Find total phosphorus measurements in mg/L.,0.2748,False
+HQ054,"How did the reported dissolved phosphorus concentrations differ between January 27 and October 20, 2021, at USGS-04193500?",Find phosphorus concentrations above 0.1 mg/L.,0.1976,False
+HQ055,Why is the Maumee River watershed prioritized and what fertilizer and water management interventions are proposed?,Maumee River,0.3966,True
+HQ056,How can a 96-hour bloom-position forecast help drinking water managers and recreational users?,How can drinking water become contaminated?,0.2172,False
+HQ057,"What economic and pet health risks are associated with harmful algal blooms, and how can bloom bulletins guide responses?",What are harmful algal blooms?,0.3407,False
+HQ058,Compare the cyanobacterial biomass monitoring described for Lake Erie bloom severity with the FluoroProbe phytoplankton dataset.,Compare evidence about nutrient loading and bloom severity.,0.1845,False
+HQ059,Compare how humans and dogs can be exposed to harmful algal toxins.,What are harmful algal blooms?,0.2911,False
+HQ060,"What phosphorus reduction objectives are reported for Lake Erie, and how frequently was the annual loading target achieved between 2013 and 2024?",Investigate phosphorus reduction strategies across multiple sources.,0.1353,False

@@ -1,0 +1,21 @@
+﻿query_id,query,matched,unknown
+Q031,Find phosphorus measurements in 2020.,14,7
+Q032,Find phosphorus measurements in 2021.,33,7
+Q033,Find phosphorus measurements in 2022.,37,7
+Q034,Find phosphorus measurements in 2023.,0,7
+Q035,Find nitrogen measurements in 2020.,9,1
+Q036,Find nitrogen measurements in 2023.,0,1
+Q037,Find monitoring information from 2022.,51,77
+Q038,Find bloom forecasting information from 2023.,0,77
+Q039,Find water quality observations between 2020 and 2023.,133,77
+Q040,Find Lake Erie mitigation policy information from 2025.,0,77
+Q041,Find phosphorus concentrations above 0.1 mg/L.,61,1
+Q042,Find phosphorus concentrations below 1 mg/L.,87,1
+Q043,Find nitrogen concentrations above 1 mg/L.,1,0
+Q044,Find dissolved oxygen below 2 mg/L.,0,0
+Q045,Find dissolved oxygen above 5 mg/L.,0,0
+Q046,Find water temperatures above 20 °C.,0,0
+Q047,Find phosphorus concentrations above 500 µg/L.,5,1
+Q048,Find chlorophyll-a concentration measurements.,9,0
+Q049,Find microcystin concentration measurements.,0,0
+Q050,Find total phosphorus measurements in mg/L.,57,0
