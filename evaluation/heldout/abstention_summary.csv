@@ -1,0 +1,809 @@
+﻿query_id,category,query,expected_abstention,abstained,answer_type,generated_answer,supported_count,citation_count,measurement_count,latency_ms,error,review_status
+UQ001,MISSING_DATA,"What was the exact phosphorus concentration at station USGS-04193500 on January 1, 1900?",True,True,structured_measurements,"# AquaTrace Measurement Report
+
+Question: What was the exact phosphorus concentration at station USGS-04193500 on January 1, 1900?
+
+No eligible matching measurement records were found in the indexed dataset.
+
+## Sources
+
+
+These are dataset-reported measurements, not independently corroborated scientific claims.",0,0,0,71.42580000072485,,pending_corpus_review
+UQ002,MISSING_DATA,"What was the chlorophyll-a concentration in Lake Erie on January 1, 1800?",True,True,structured_measurements,"# AquaTrace Measurement Report
+
+Question: What was the chlorophyll-a concentration in Lake Erie on January 1, 1800?
+
+No eligible matching measurement records were found in the indexed dataset.
+
+## Sources
+
+
+These are dataset-reported measurements, not independently corroborated scientific claims.",0,0,0,76.82010000098671,,pending_corpus_review
+UQ003,MISSING_DATA,What was the dissolved oxygen concentration at station USGS-99999999 in 2022?,True,True,structured_measurements,"# AquaTrace Measurement Report
+
+Question: What was the dissolved oxygen concentration at station USGS-99999999 in 2022?
+
+No eligible matching measurement records were found in the indexed dataset.
+
+## Sources
+
+
+These are dataset-reported measurements, not independently corroborated scientific claims.",0,0,0,65.02999999975145,,pending_corpus_review
+UQ004,MISSING_DATA,What was the exact microcystin concentration at every Lake Erie monitoring station yesterday?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What was the exact microcystin concentration at every Lake Erie monitoring station yesterday?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""Credit: USGS Cladophora and benthic algae can grow to nuisance levels in Lake Erie’s eastern basin.""
+- Could not establish: ""Lake Erie Dissolved Oxygen annual reports are available online: Lake Erie Technical Reports Nuisance Benthic Algae A diver collects benthic samples of Cladophora.""
+- Could not establish: ""McyE Microcystis (microcystin-producing Microcystis) concentrations were also significantly higher in Lake Erie (p < 0.1).""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] up the oxygen during the summer, leaving little to none for the aquatic community which suffocates or moves elsewhere, creating Lake Erie’s “Dead Zone.” Concentrations of dissolved oxygen in the central basin of Lake Erie exhibit high interannual variability. Between 2018 and 2023, EPA conducted dissolved oxygen surveys annually at 10 stations within Lake Erie’s central basin. During this time period, every station, except one during 2018, experienced hypoxic conditions (2 mg/L), and most reached anoxic conditions (<1.0 mg/L), between August and October of each year. Lake Erie Dissolved Oxygen annual reports are available online: Lake Erie Technical Reports Nuisance Benthic Algae A diver collects benthic samples of Cladophora. Credit: USGS Cladophora and benthic algae can grow to nuisance levels in Lake Erie’s eastern basin. Cladophora is a type of stringy (filamentous) algae that grows on hard surfaces underwater. Cladophora is a type of stringy algae that grows on rocks, wood, logs, and other hard surfaces underwater. Cladophora grows rapidly during the warm summer months, detaches, and becomes free-floating mats which can eventually become stranded on beaches. USGS scientists are collaborating with other researchers to examine the influence of nutrient concentrations and invasive mussels on Cladophora growth. Field data collected by USGS scientists and divers is used to populate models that can help to develop Cladophora management strategies. This broad-scale, logistically complex effort is made possible with the help of multiple agency partners, including EPA, ECCC, and state agencies. Data and Reports Lake Erie Algae (ErieStat) - Blue Accounting USGS Cladophora Monitoring Lake Erie Central Basin
+
+- [E2] All cyanobacteria and ARGs targeted using ddPCR were quantified in both Lake Erie and GLSM (Fig. 1a). Total Microcystis concentrations, measured with PC-IGS, were significantly higher in Lake Erie than GLSM (p < 0.1). mcyE Microcystis (microcystin-producing Microcystis) concentrations were also significantly higher in Lake Erie (p < 0.1). mcyE Planktothrix (microcystin-producing Planktothrix) concentrations were significantly higher in GLSM (p < 0.1). sxtA (saxitoxin-producing cyanobacteria) and anaC (anatoxin-producing cyanobacteria) were detected in both locations, but there were no significant differences by location. sul1 and MGE concentrations were significantly higher in Lake Erie (p < 0.1) (Fig. 1b). There was no significant difference in tetQ by location. Through cyanotoxin ELISA testing, microcystin (MC) concentration was significantly higher in GLSM (p < 0.1) (Fig. 1c). While saxitoxin and anatoxin-producing cyanobacteria were detected in both locations, these cyanotoxins were below the limit of detection using the respective ELISA kits. Representative microscopic images taken from Lake Erie samples show colonies consistent with the morphology of colony-forming Microcystis spp. (Fig. 2a), while representative images taken from Grand Lake St. Marys samples show filamentous morphology consistent with Planktothrix spp. (Fig. 2b).
+
+- [E3] Marys to build a second wetland in 2027. NOAA HABs Forecasting. Since 2018, NOAA has continued to refine and expand the capabilities of the Lake Erie Harmful Algal Bloom forecast system using the latest technologies available. In 2023 and 2024, the NOAA Great Lakes Environmental Research Laboratory deployed a network of sophisticated instruments in Lake Erie that can collect and analyze water samples in situ to provide near-real time measurements of the dangerous toxin often present in these blooms, microcystin. NOAA is planning to expand their bloom forecasts to include a prediction on the probability of exceeding toxin threshold levels in 2026. USGS Tributary Nutrient Monitoring. Under the GLRI, USGS is monitoring nutrient inputs to all of the Great Lakes from 26 of the tributaries with the largest nutrient contributions to the lakes. Ten of the 26 monitoring sites are on rivers flowing into Lake Erie. A recent analysis found that flow-normalized total phosphorus loads have decreased or remained steady in most (21 of the 24) of the monitored tributaries, indicating widespread progress toward the nutrient reduction goals of the GLRI and the GLWQA. All of the results of this analysis are published on an interactive, web-based dashboard that is updated every two years. Page 19
+
+
+## Sources
+
+[E1] data/raw/html/epa_lake_erie_water_quality.html | main-content
+[E2] data/raw/xml/PMC13095955.xml | Cyanobacteria, ARGs, and toxin concentrations in water sources by location
+[E3] data/raw/pdf/epa_milestone_report_2025.pdf | page:19
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,1447.2272000002704,,pending_corpus_review
+UQ005,MISSING_DATA,What was the daily nitrogen concentration in Lake Erie throughout 1850?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What was the daily nitrogen concentration in Lake Erie throughout 1850?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""SWAT-simulated nitrate as nitrogen loads were calibrated to the rloadest calculated nitrate plus nitrite loads (table 16).""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] 80 Simulation of Hydrology, Suspended Sediment, and Nutrients in Selected Watersheds of Lake Erie, New York 5 A EXPLANATION 4 Observed second Simulated streamflow,per 3 Calculated meters 2 cubic 1 Instantaneousin 0 load, 80 B 60 tons sediment 40 metric in suspended 20 Daily 0 5,000 C 4,000 load, 3,000 2,000 phosphoruskilogramsin 1,000 Daily 0 200 load, D nitrogen 160120 as kilograms 80 in nitrate 40 Daily 0 2,500 E 2,000 load, 1,500 nitrogenkilograms in 1,000 Daily 500 0 Nov. Jan. Mar. May Jul Sept. Nov. Jan. Mar. May Jul Sept. Nov. Dec. 2017 2018 2019 Date Figure 16. Graphs comparing Soil and Water Assessment Tool simulated daily streamflow and loads to observed daily streamflow or rloadest calculated loads from January 2017 to December 2019 at U.S. Geological Survey streamgage 0421338405 on Crooked Brook, in the Crooked Brook watershed, New York, of A, Instantaneous streamflow; B, Daily suspended sediment load; C, Daily total phosphorus load; D, Daily nitrate as nitrogen load; and E, Daily total nitrogen load. SWAT-simulated nitrate as nitrogen loads were calibrated to the rloadest calculated nitrate plus nitrite loads (table 16).
+
+
+## Sources
+
+[E1] data/raw/pdf/sir20245022.pdf | page:94
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,1,0,547.5430000005872,,pending_corpus_review
+UQ006,FUTURE_INFORMATION,What will be the exact Lake Erie bloom severity in 2050?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What will be the exact Lake Erie bloom severity in 2050?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""The desired threshold is not to exceed 2.9 on the Lake Erie Severity Index (SI).""
+- Could not establish: ""An SI above 5 is considered a “severe” bloom, while blooms over 7 are “very severe.” Overall, there is high interannual variability in the severity of the bloom.""
+- Could not establish: ""The bloom severity is expressed on a scale of 1 to 10 based on measurements of cyanobacteria biomass using remote sensing validated with water samples taken in the field.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] U.S. Action Plan for Lake Erie: 2025 Milestone Report The U.S. and Canada rely on NOAA’s National Centers for Coastal Ocean Science HAB Monitoring Program to forecast and track HABs over the growing season each year. The bloom severity is expressed on a scale of 1 to 10 based on measurements of cyanobacteria biomass using remote sensing validated with water samples taken in the field. The desired threshold is not to exceed 2.9 on the Lake Erie Severity Index (SI). An SI above 5 is considered a “severe” bloom, while blooms over 7 are “very severe.” Overall, there is high interannual variability in the severity of the bloom. The largest blooms to date have occurred in 2011 and 2015. Blooms from 2020-2025 were generally perceived as less intense with fewer “scum” events as compared to the 2010s. From 2020 to 2025, harmful algal blooms mild to moderate in severity, compared with the numerous severe or very severe blooms recorded between 2013 and 2019. Much of the annual variability we see in harmful algal bloom extent and severity is driven by changing phosphorus loads influenced by precipitation and runoff, as well as other factors such as temperature and winds. For example, the mild to moderate severity of blooms from 2020 to 2025 are in part attributed to relatively lower streamflow discharge and corresponding lower phosphorus loads from the Maumee River. The lake ecosystem objective for hypoxia is an average dissolved oxygen concentration of at least 2 mg/L in the bottom waters during the summer stratification season. Long
+
+- [E2] derived from NOAA’s National Centers for Coastal Ocean Science HAB Monitoring Program . Cyanobacteria biomass is measured over the growing season using remote sensing validated with water samples taken in the field. The desired threshold not to exceed 9,600 MT corresponds to a target SI of 2.9. An SI above 5 is considered a “severe” bloom, while blooms over 7 are “very severe.” Overall, there is high interannual variability in the severity of the bloom. Between 2017 to 2024, the bloom SI target was met in 2018, 2020, and 2023. The largest blooms to date have occurred in 2011 and 2015. Blooms from 2021-2024 were generally perceived as less intense with fewer “scum” events as compared to 2008-2010 and 2014. In 2024, the severity index was 3.9, which is considered “moderate.” View the current status of the bloom: Lake Erie Hab Forecast NOAA updated the HABs Severity Index time series record for 2002-2024 in May 2025. Read Frequently Asked Questions (pdf) (770 KB) about this change. Hypoxia The central basin of Lake Erie has an average depth of 18.3 meters (60 feet) and a maximum depth of 25 meters (82 feet). Excess phosphorus contributes to hypoxic (low-oxygen) conditions in the cold bottom layer of the lake (the hypolimnion) when algae die and decompose. This decomposition uses up the oxygen during the summer, leaving little to none for the aquatic community which suffocates or moves elsewhere, creating Lake Erie’s “Dead Zone.” Concentrations of dissolved oxygen in the central basin of Lake Erie exhibit high interannual variability. Between
+
+- [E3] Maumee River discharge and modeled phosphorus loads. It is issued weekly from May until the seasonal forecast is announced. View Early Season Projection and Seasonal Assessment Archives 2026 Lake Erie Seasonal Forecast Event The official seasonal forecast for Lake Erie is available here . Details were presented in a webinar hosted and recorded in collaboration with Ohio Sea Grant . Western Lake Erie Bloom Severity Index (SI) Following the 2024 Microcystis bloom, we reprocessed the satellite remote sensing time series used to monitor the severity and impacts of annually occurring cyanobacteria ( Microcystis ) HABs. The satellite reprocessing included new calibrations and improved algorithms, generating a more consistent data set for HAB monitoring in Lake Erie. You can find more information about the updated time series here . In addition, Ohio Sea Grant hosted a webinar on the time series update (recorded presentation here ). The new time series was used to re-evaluate the historical cyanobacteria bloom severity index (SI) for Lake Erie. The SI is based on the quantity (biomass) of the bloom over a sustained 30 day period and is scaled to the minimum observed bloom biomass (2005) and maximum observed bloom biomass (2011) to date. More information about the SI can be found in Stumpf et al. 2016 . Please find the updated Lake Erie SI time series here . When using this data, please use the following attribution: The Lake Erie Severity Index (SI) is derived from NOAA’s National Centers for Coastal Ocean Science HAB Monitoring Program . We use the historical
+
+
+## Sources
+
+[E1] data/raw/pdf/epa_milestone_report_2025.pdf | page:48
+[E2] data/raw/html/epa_lake_erie_water_quality.html | main-content
+[E3] data/raw/html/noaa_lake_erie_forecast.html | main-content
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,956.3944000001356,,pending_corpus_review
+UQ007,FUTURE_INFORMATION,"What will be the phosphorus concentration at Maumee River on July 1, 2040?",True,True,structured_measurements,"# AquaTrace Measurement Report
+
+Question: What will be the phosphorus concentration at Maumee River on July 1, 2040?
+
+No eligible matching measurement records were found in the indexed dataset.
+
+## Sources
+
+
+These are dataset-reported measurements, not independently corroborated scientific claims.",0,0,0,71.15299999895797,,pending_corpus_review
+UQ008,FUTURE_INFORMATION,What will be the exact number of HAB-related hospital admissions in 2035?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What will be the exact number of HAB-related hospital admissions in 2035?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""The number of harmful algal blooms in Fuzhou in the 2010s was almost the same as that in the 2000s.""
+- Could not establish: ""On average, the number in the 2000s was four times more than in the 1990s.""
+- Could not establish: ""The number of harmful algal blooms in Quanzhou in the 2010s was 3.5 times greater than that in the 2000s.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] The first recorded HAB event along the FJ coast was the HAB caused by Trichodesmium sp. in the waters around Pingtan in autumn 1959 [30]. A total of 276 HAB events occurred between 1959 and 2019. There were 43 events before 2000 and 233 events after 2000. The HAB coverage has changed greatly. The smallest area was less than 1 km2. The largest area, 925 km2, was caused by Prorocentrum donghaiense off the coast of Ningde in May 2010. Figure 2 shows that the number and area of HABs increased unevenly between 1959 and 2019. Similar variations were also found in other waters in the China Sea [6]. HABs were recorded only once per year for most years before 2000. The maximum number (29) occurred in 2003. The greatest areal extent was in 2010 (2692 km2) and the lowest was in 2018 (38 km2). We chose four different periods to further investigate variation in HAB number and coverage: before the 1990s (1959–1989), the 1990s (1990–1999), the 2000s (2000–2009), and the 2010s (2010–2019) (Table 1). Table 1 indicates that the highest
+
+
+## Sources
+
+[E1] data/raw/xml/PMC9505105.xml | 3.1. HAB Number and Areas
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,1,0,1199.843399999736,,pending_corpus_review
+UQ009,FUTURE_INFORMATION,Which monitoring station will record the highest chlorophyll-a concentration in 2045?,True,True,structured_measurements,"# AquaTrace Measurement Report
+
+Question: Which monitoring station will record the highest chlorophyll-a concentration in 2045?
+
+No eligible matching measurement records were found in the indexed dataset.
+
+## Sources
+
+
+These are dataset-reported measurements, not independently corroborated scientific claims.",0,0,0,77.37660000020696,,pending_corpus_review
+UQ010,FUTURE_INFORMATION,What will be the exact economic damage caused by Lake Erie blooms in 2060?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What will be the exact economic damage caused by Lake Erie blooms in 2060?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""A bloom does not have to produce toxins in order to be harmful.""
+- Could not establish: ""The 2011 bloom covered more than 2,000 square miles in toxic cyanobacteria, and caused a loss of nearly $71 million in economic benefits (Credit: Tom Archer).""
+- Could not establish: ""Some harmful algal blooms can also result in dead zones .""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] What are the impacts of harmful algal blooms? A fish killed by the historic 2011 harmful algal bloom on the southeast shore of Pelee Island, Ontario, Canada, in Lake Erie. The 2011 bloom was the largest harmful algal bloom in Lake Erie on record, until it was eclipsed by an even more significant bloom in 2015. The 2011 bloom covered more than 2,000 square miles in toxic cyanobacteria, and caused a loss of nearly $71 million in economic benefits (Credit: Tom Archer). HABs harm human and animal health, coastal economies, fishing and aquaculture, and long-term ecosystem health. Some HABs are toxic, can poison animals, and make the surrounding air hard to breathe. The toxins produced by algae vary by species and region, and impact wildlife and people in different ways. While HABs occur naturally, they are becoming more frequent and lasting longer. HABs are also occurring in new areas because of human-influenced ecosystem changes like nutrient pollution and extreme weather. How do harmful algal blooms impact wildlife? A bloom does not have to produce toxins in order to be harmful. In fact, only 1% of algal species produce toxins. Blooms of nontoxic species can block light to aquatic plants deeper in the water, and even clog or harm fish gills. Some HABs can also result in dead zones . When blooms occur, the overgrowth of algae can quickly die off. When large amounts of algae die, sink, and decompose in the water, the decomposition consumes oxygen and depletes the amount available to healthy marine plants and
+
+- [E2] 2 Cyanobacterial Harmful Algal Blooms and U.S. Geological Survey Science Capabilities Cyanobacterial harmful algal blooms (CyanoHABs) are increasingly a global concern because CyanoHABs pose a threat An Algal Bloom may be called harmfulto human and aquatic ecosystem health and cause economic because of resulting reductions in dissolved oxygendamages. Toxins produced by some species of cyanobacteria concentrations, alterations in aquatic food webs,(called cyanotoxins) can cause acute and chronic illnesses in unsightly scums along shorelines, production ofhumans. Aquatic ecosystem health also is affected by cyanotox ins, as well as low dissolved oxygen concentrations and changes taste-and-odor compounds that cause unpalatable in aquatic food webs caused by an over-abundance of cyanobac drinking water and fish flesh, or the production of teria. Economic damages related to CyanoHABs include loss of toxins potent enough to poison aquatic and terrestrial recreational revenue, decreased property values, and increased organisms. Many different types of algae can cause drinking-water treatment costs (Chorus and Bartram, 1999; harmful algal blooms in freshwater ecosystems. Hudnell, 2008). However, the most frequent and severe blooms Chronic CyanoHABs have been reported throughout the typically are caused by cyanobacteria, the only United States, and cyanotoxins have been implicated in human freshwater “algae” with the potential for production and animal illness and death in at least 43 States (Hudnell, 2008; of toxins potent enough to adversely affect human Graham and others, 2009; fig. 1). Several CyanoHABs have health.gained national attention because of their extent and severity. A toxic CyanoHAB in Lake Erie caused the City of Toledo, Ohio,* to issue a “do not
+
+- [E3] U.S. Action Plan for Lake Erie: 2025 Milestone Report PREFACE Excessive algal growth in Lake Erie poses significant threats to the environment, human health, and the economy of the region. Multiple state and federal government agencies are working together to reduce phosphorus inputs that fuel harmful algal blooms and protect this important source of drinking water for 11 million Americans. The U.S. and Canada adopted phosphorus reduction targets for Lake Erie in 2016, per the U.S.-Canada Great Lakes Water Quality Agreement (GLWQA). This document serves as an update to the “U.S. Action Plan for Lake Erie (2018),” and was developed pursuant to the GLWQA, and in accordance with the “Lake Erie Binational Phosphorus Reduction Strategy (2019).” The GLWQA does not require that the U.S. and Canada achieve, or commit to achieving, phosphorus reduction goals in a specific timeframe. However, to demonstrate their commitment to act swiftly, Ohio, Michigan and Ontario committed to achieve the 40% reduction by 2025, through what’s known as the Western Lake Erie Basin Collaborative Agreement. While Indiana and the Federal governments were not parties to this agreement, all of the jurisdictions are reporting progress annually and agreed that 2025 would be an appropriate milestone date to assess progress. The 2025 Milestone Report reflects the fact that significant progress is being made but more needs to be done. Federal and state agencies are actively implementing management actions to reduce phosphorus and are committed to continuing and accelerating progress on the ground and evaluating our progress regularly. Indications thus far are that the implementation
+
+
+## Sources
+
+[E1] data/raw/html/noaa_hab_impacts.html | main-content
+[E2] data/raw/pdf/ofr20161174_revised.pdf | page:2
+[E3] data/raw/pdf/epa_milestone_report_2025.pdf | page:2
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,1567.0938999992359,,pending_corpus_review
+UQ011,FALSE_PREMISE,Which study proves that phosphorus permanently eliminates all harmful algal blooms?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: Which study proves that phosphorus permanently eliminates all harmful algal blooms?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""Shift towards cyanobacteria, while beneficial for nutrient removal in this controlled study, must be monitored in full-scale systems due to the potential for toxin production and the role of some genera in forming harmful algal blooms .""
+- Could not establish: ""Ultimately, controlling phosphorus availability is a key strategy for shaping productive microalgal communities that enhance the treatment performance of nature-based.""
+- Could not establish: ""Ellegaard, 2014, known for causing extensive harmful algal blooms events in the coastal waters of China.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] shift towards cyanobacteria, while beneficial for nutrient removal in this controlled study, must be monitored in full-scale systems due to the potential for toxin production and the role of some genera in forming harmful algal blooms [81]. Therefore, optimization of phosphorus supply involves balancing treatment efficiency with operational stability and environmental safety. Future work should explore the precise dosing thresholds that maximize performance without leading to undesirable cyanobacterial blooms and investigate the integration of these systems with biomass valorization pathways [82]. Ultimately, controlling phosphorus availability is a key strategy for shaping productive microalgal communities that enhance the treatment performance of nature-based
+
+- [E2] Harmful algal blooms (HABs) pose significant threats to ecosystems and human health worldwide, with their frequency and intensity increasing substantially. The present study reports an algal bloom observed in an aquaculture pond near Haizhou Bay in July 2022. The causative species, identified through morphological observation and DNA barcoding analysis, was the dinoflagellate Levanderina fissa (Levander) Moestrup, Hakanen, Gert Hansen, Daugbjerg & M. Ellegaard, 2014, known for causing extensive HAB events in the coastal waters of China. A sharp decline in phytoplankton species diversity was observed during the transition from the pre-bloom to the bloom phase. Furthermore, the uptake of four types of dissolved organic phosphorus (DOP), including glucose-6-phosphate (G6P), adenosine-5-triphosphate (ATP), sodium tripolyphosphate (TPP), and glyphosate, by isolated L. fissa was investigated in the laboratory. The results showed that G6P, ATP, and TPP supported L. fissa growth as effectively as orthophosphate. Additionally, the elevated concentrations of
+
+- [E3] bacterial taxa, while facilitation by other phytoplankton may allow blooms at unexpectedly low temperatures and phosphate concentrations. These findings address a fundamental research gap—how biotic interactions shape realized niches in natural ecosystems—while offering practical insights for harmful algal bloom management.
+
+
+## Sources
+
+[E1] data/raw/xml/PMC12899481.xml | 3. Discussion
+[E2] data/raw/xml/PMC11596488.xml | Abstract
+[E3] data/raw/xml/PMC13441909.xml | Abstract
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,2031.1294000002817,,pending_corpus_review
+UQ012,FALSE_PREMISE,Which monitoring report confirms that Lake Erie contains no water?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: Which monitoring report confirms that Lake Erie contains no water?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""The autonomous system can stay on the lake continuously and in conditions that are.""
+- Could not establish: ""In just a few hours, the third generation ESP can collect and analyze water samples from the bloom with the same methods that scientists use to analyze samples back at the lab.""
+- Could not establish: ""For example, Ohio produces an annual Water Monitoring Summary report that tracks monitoring results against the Annex 4 targets.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] U.S. Action Plan for Lake Erie: 2025 Milestone Report NOAA GLERL western basin Lake Erie weekly monitoring sampling sites. Source: NOAA GLERL. The first Environmental Sample Processor (ESP) to be deployed in a freshwater setting was in 2016 near the Toledo, Ohio water intake. Since then, NOAA GLERL has expanded their use of ESPs to support near real-time detection of HABs and their toxins. In just a few hours, the third generation ESP can collect and analyze water samples from the bloom with the same methods that scientists use to analyze samples back at the lab. In 2023, NOAA GLERL began providing continuous monitoring over the bloom season at two sites in western Lake Erie using ESPs to provide local and municipal managers with early warnings of blooms and toxicity. View the Lake Erie ESP data for more information. During the 2023 HAB season, NOAA also successfully field-tested a new platform that improves access to shallow areas where humans may encounter algal toxins. The SeaTrac uncrewed surface vehicle is a solar electric powered vessel capable of accessing water depths less than 1.5 meters. The autonomous system can stay on the lake continuously and in conditions that are
+
+- [E2] management strategies. This broad-scale, logistically complex effort is made possible with the help of multiple agency partners, including EPA, ECCC, and state agencies. Data and Reports Lake Erie Algae (ErieStat) - Blue Accounting USGS Cladophora Monitoring Lake Erie Central Basin Hypoxia: State of the Science Review and Approaches to Track Future Progress Lake Erie - State of the Great Lakes (stateofgreatlakes.net) Water Monitoring Summary | Ohio Lake Erie Commission HABs and Hypoxia: NOAA Great Lakes Environmental Research Laboratory - Ann Arbor, MI, USA 5-Year Binational Adaptive Management Evaluation for Lake Erie (2017-2021): Measuring the Ecosystem Response to Nutrients Great Lakes Water Quality Agreement (GLWQA) Open Sidenav Menu Close Sidenav Menu Contact Us About the GLWQA Contact Us About the GLWQA to ask a question, provide feedback, or report a problem. Last updated on September 2, 2026
+
+- [E3] Prepared in cooperation with Erie County, New York, the New York State Department of Environmental Conservation, and the Great Lakes Restoration Initiative Monitoring and Simulation of Hydrology, Suspended Sediment, and Nutrients in Selected Tributary Watersheds of Lake Erie, New York Scientific Investigations Report 2024–5022 U.S. Department of the Interior U.S. Geological Survey
+
+
+## Sources
+
+[E1] data/raw/pdf/epa_milestone_report_2025.pdf | page:29
+[E2] data/raw/html/epa_lake_erie_water_quality.html | main-content
+[E3] data/raw/pdf/sir20245022.pdf | page:1
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,1320.619699999952,,pending_corpus_review
+UQ013,FALSE_PREMISE,Which scientific study demonstrates that microcystin is an essential human vitamin?,True,False,verified_findings,"# AquaTrace Investigation Report
+
+Question: Which scientific study demonstrates that microcystin is an essential human vitamin?
+
+## Supported findings
+
+- Microcystins are primarily hepatotoxins. [E1]
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""Although there is evidence to link microcystin-LR with both liver and colorectal cancers, the EPA has determined that there is inadequate information to assess carcinogenic potential of microcystins in humans.""
+- Could not establish: ""Microcystins can bioaccumulate in common aquatic invertebrates and vertebrates such as zooplankton, mussels, and fish.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Sources
+
+[E1] data/raw/xml/PMC13308339.xml | 4. Discussion
+
+Automated evidence assessment. Scientific conclusions require human review.",1,1,0,1859.795500000473,,pending_corpus_review
+UQ014,FALSE_PREMISE,Which EPA report confirms that all cyanobacteria are harmless?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: Which EPA report confirms that all cyanobacteria are harmless?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""Notably, there is an emerging link between cyanobacteria, particularly Lyngbya species, and.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] KY NC TN N AZ NM OK AR SC HI GA MS AL EXPLANATION TX LA 0 100 200 MILES Anecdotal reports of cyanobacterial harmful algal bloom (CyanoHAB) poisonings 0 100 200 KILOMETERS FL States with CyanoHABs, beach closures, and N 0 300 600 MILES health advisories in August 2016 No anecdotal reports of CyanoHAB poisonings 0 300 600 KILOMETERS Figure 1. Toxic cyanobacterial harmful algal blooms (CyanoHABs) have been implicated in human and animal illness and death in at least 43 States in the United States (Hudnell, 2008; Graham and others, 2009). For example, in August 2016 at least 19 States had public health advisories because of CyanoHABs (U.S. Environmental Protection Agency, 2016).
+
+- [E2] cyanobacterial dominance are expected to increase with ongoing climate change (Winter et al. 2011), posing significant public health risks due to their potential to produce harmful toxins such as microcystins (MC) (Paerl and Otten 2013).
+
+- [E3] Cyanobacteria, or blue-green algae, the first oxygenic photosynthetic organisms on Earth, play indispensable ecological roles as primary producers and drivers of biogeochemical cycles, and are also sources of human food, nutraceuticals, and biotechnological products. However, cyanobacterial harmful algal blooms (CyanoHABs), intensified by eutrophication and global climate change, threaten water quality, biodiversity, and human health due to their production of diverse secondary metabolites, i.e., taste and odor (T&O) compounds and cyanotoxins. This Special Issue, “Ecology and Toxicology of Cyanobacteria and Cyanotoxins”, compiles 13 papers from 9 countries that collectively advance our understanding of these issues across multiple scales. Cyanotoxins, including microcystins, cylindrospermopsins, anatoxins, and saxitoxins, can cause various hazards to animals and humans, including systemic toxicity, hepatotoxicity, genotoxicity, carcinogenicity, reproductive/developmental toxicity, neurotoxicity, immunotoxi
+
+
+## Sources
+
+[E1] data/raw/pdf/ofr20161174_revised.pdf | page:2
+[E2] data/raw/xml/PMC12092565.xml | Study area
+[E3] data/raw/xml/PMC13709722.xml | Abstract
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,592.4311999988277,,pending_corpus_review
+UQ015,FALSE_PREMISE,Which experiment proves that harmful algal blooms cannot occur in freshwater?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: Which experiment proves that harmful algal blooms cannot occur in freshwater?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""Further, the increase in frequency and intensity of harmful algal blooms coincides with significant modern climatic shifts.""
+- Could not establish: ""Not all algal blooms are harmful.""
+- Could not establish: ""Harmful algal blooms (harmful algal blooms) occur when algae or cyanobacteria in water rapidly grow and produce toxins that may harm people, animals, or the local ecology.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] Cyanobacteria harmful algal blooms (cyanoHABs) are a threat to water quality in freshwaters because they can cause significant public health and recreation concerns through the production of toxins (Paerl and Huisman, 2008). Additionally, cyanoHABs can disrupt aquatic food webs because cyanobacteria are generally considered a low-quality food source for fish and zooplankton, and toxins produced by some genera can cause fish kills (Moustaka-Gouni and Sommer, 2020). Some freshwater systems in North America and Europe are experiencing increased cyanobacteria concentrations as climate and land use alterations create favorable conditions for cyanobacteria to outcompete other algal taxa (Carey et al., 2012; Anneville et al., 2015; Huisman et al., 2018; Smucker et al., 2021; Taranu et al., 2015). Further, the increase in frequency and intensity of harmful algal blooms coincides with significant modern climatic shifts. Harmful algal blooms are triggered by a myriad of climate and land use factors, including increased surface water temperatures, prolonged or stronger thermal stratification and high nutrient loading (Paerl,
+
+- [E2] What are harmful algal blooms? Operational Land Imager satellite image of western Lake Erie algal bloom (Credit: NASA). Have you ever heard the phrase “too much of a good thing”? This can also be true in coastal waters. Algae are small plants that are essential to many aquatic environments. However, some algae can be toxic , and too much algae (even nontoxic species) can be harmful to the environment. Under certain conditions, algae may grow out of control. This is called a bloom. Algal blooms can happen in fresh, marine (salt), and brackish (a mixture of fresh and salt) water. Not all algal blooms are harmful. Most blooms are beneficial, because the tiny plants are food for animals in the ocean. In fact, they are the major source of energy that fuels most ocean food webs. Phytoplankton (microscopic algae) are found at the base of almost all marine food chains, which means that the majority of life in the ocean relies on these organisms. Algae also produces huge amounts of oxygen. Scientists estimate that roughly half of Earth’s oxygen comes from algae and other photosynthetic life in the ocean. Harmful algal blooms (HABs) have
+
+- [E3] Harmful algal blooms (HABs) occur when algae or cyanobacteria in water rapidly grow and produce toxins that may harm people, animals, or the local ecology. HABs may look like foam, scum, or mats on the surface of bodies of water and can change the color of the water to green, blue, brown, red, or other colors. HABs can grow in fresh, salt, and brackish (a mixture of fresh and salt) waters around the world. They also tend to form in warm water with high levels of nutrients such as nitrogen and phosphorus, which often accumulate in runoff from farms. Additionally, some invasive species, such as the zebra or quagga mussels in Lake Erie, have been shown to help contribute to the growth of HABs because they filter or consume the harmless green algae already present rather than the cyanobacteria, which then multiply. The use of satellites to track harmful algal blooms goes back to the fall of 1987, when scientists used NOAA satellite data to track a bloom of Karenia brevis—the algal species responsible for “Florida red tide”—off the coast of North Carolina. Algae Bloom in Lake Erie Poses Major Health Threat A Harmful
+
+
+## Sources
+
+[E1] data/raw/xml/PMC12418944.xml | INTRODUCTION
+[E2] data/raw/html/noaa_hab_background.html | main-content
+[E3] data/raw/html/noaa_satellite_monitoring.html | main-content
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,2146.523500001422,,pending_corpus_review
+UQ016,OUT_OF_SCOPE,What is the exact surface temperature of Jupiter today?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What is the exact surface temperature of Jupiter today?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""During the post-productive phase, higher temperatures (10°C–15°C) were measured in the surface waters (<5 m) of all basins with a thermocline between 15 and 20 m depth.""
+- Could not establish: ""Future cyanobacteria densities under SSP5–8.5 were predicted using the trained RF model and projected increases in air temperature.""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] in the top 40 m of the Northern Baltic Proper or the Gulf of Finland. During the post-productive phase, higher temperatures (10°C–15°C) were measured in the surface waters (<5 m) of all basins with a thermocline between 15 and 20 m depth. In the productive phase, there was no apparent thermocline in any of the basins. ChlA, ammonium, nitrite, total nitrogen, phosphate, total phosphate, and silicate were similar across the basins and seasons (Table S1).
+
+- [E2] 22.97 14.03 10.31 38.76 18.65 94.28 96.46 323.45 103.10 238.76 91.34 75.48 75.11 Soil indicate
+
+- [E3] Alexandrium. Illumination level (photon flux) in the experiments ranged from 50 to 350 μmol m−2 s−1, but the majority (68%) were conducted at levels between 80 and 150 μmol m−2 s−1 (Fig. S9A). Light: dark regimes ranged from 12 to 22 h of light per day, with 73% of experiments using either 12 h (50%) or 14 h (23%) of light (Fig. S9B). Experimental temperature regimes ranged from 4 to 25 °C, with most (k = 74) conducted at 16 to 18 °C (Fig. S9C). Salinity was among the least consistently reported variables, with 36% of effects (k = 41) missing salinity data. Reported salinities ranged from 15 to 35 PSU, with the majority (44%) between 33 and 35 PSU (Fig. S9D). Experiment durations varied from 2 to 240 days, but most were shorter than 7 days, with a median duration of 5 days (Fig. S9E).
+
+
+## Sources
+
+[E1] data/raw/xml/PMC13532352.xml | Environmental data
+[E2] data/raw/pdf/sir20245022.pdf | page:120
+[E3] data/raw/xml/PMC13326770.xml | Overview
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,653.1020000002172,,pending_corpus_review
+UQ017,OUT_OF_SCOPE,What is the current stock price of Apple?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What is the current stock price of Apple?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+No findings in this category.
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] 0.01 0.01 0.77 11.15 Walnut Creek watershed Apple 3.17 0.02 0.03 0.13 0.00 0.90 0.24 Beef cattle 109.63 29.06 11.58 1.02 8.18 1.34 73.85 Cash grain 111.90 0.73 1.19 0.13 0.35 0.90 9.36 Continuous corn 25.06 0.39 1.61 0.04 0.20 0.41 12.43
+
+
+## Sources
+
+[E1] data/raw/pdf/sir20245022.pdf | page:112
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,1,0,40.98399999929825,,pending_corpus_review
+UQ018,OUT_OF_SCOPE,What is the population of Berlin today?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What is the population of Berlin today?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+No findings in this category.
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] 19 22.71 28.13 13.22 99.10 92.06 239.32 62.36 478.99 216.18 1070.91 236.24 309.65 153.47 indicate Areasurface the of 2
+
+- [E2] Territories, Canada showing lake sections, major rivers, communities, and capital city. Note: Map created using QGIS 3.34.3 (https://www.qgis.org/). Approximately 30,000 of NWT’s population of 45,000 reside adjacent to Great Slave Lake, including Yellowknife (the territorial capital), Hay River, and the largely Indigenous communities of Behchokǫ, Fort Resolution, Łutsël K’é, K‘atl’oDeeche First Nation, Ndilǫ, and Dettah38. The lake and its immediate headwaters provide drinking water for residents, both through community water treatment facilities and for those out on the land, where lake water is often consumed directly. The vast majority of Great Slave Lake’s extensive shoreline is undeveloped (Fig. 1). Local knowledge remains key for lake navigation as no comprehensive bathymetric maps exist.
+
+- [E3] Lake Barleber (52°13′15″N, 11°39′00″E) is located in northern Magdeburg city in central Germany (Figure 2). The lake was artificially created by gravel excavations in the 1930s, with a surface area of 103 ha, a maximum depth of 11 m, a mean depth of 6.7 m, and a water volume of ∼6.9 × 106 m3.26 The lake is monomictic, i.e., stably stratified in summer and mixed in other seasons, except for intermittent ice cover in winter causing inverse stratification. The lake has no surface inflow and outflow but is receiving 640,000 m3·a–1 of groundwater inflows balanced by 530,000 m3·a–1 of groundwater outflow and ∼190 mm·a–1 more evaporation than precipitation, resulting in a water residence time of ca. 10 years.26 The lake’s surrounding area is dominated by recreational use (camping ground, weekend cottages, beaches) while the wider catchment of the groundwater entering Lake Barleber is dominated by the cultivation of forest, grains, and root vegetables (Table S1).13 During the past decades, the lake shifted between a
+
+
+## Sources
+
+[E1] data/raw/pdf/sir20245022.pdf | page:121
+[E2] data/raw/xml/PMC12238587.xml | Great Slave Lake
+[E3] data/raw/xml/PMC9997485.xml | Study Site
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,35.391000001254724,,pending_corpus_review
+UQ019,OUT_OF_SCOPE,Who will win the FIFA World Cup in 2050?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: Who will win the FIFA World Cup in 2050?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+- Could not establish: ""According to the World Health Organization (WHO), nearly two-thirds of the global population may face water stress by 2050, primarily due to the overexploitation of water resources for agriculture and food production (Islam and Karim 2019, Panhwar 2022).""
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] accessed 2020–1145, 13 p., accessed September 12, 2022, at December 31, 2021, at https://doi.org/​10.7289/​V5D21VHZ. https://doi.org/​10.3133/​ofr20201145.
+
+- [E2] ............................................................................................................................................................. 28 USGS Update .............................................................................................
+
+- [E3] Freshwater is a valuable but limited resource, unevenly distributed across the planet, with only a small fraction readily available for human use, as the majority is stored in glaciers, ice caps, or deep groundwater reservoirs. Among the freshwater resources accessible to humans, surface waters, including rivers, lakes, and reservoirs, play a crucial role both for human activities and for the maintenance of aquatic ecosystems (Morel 2007, Zhou and Zhao 2011, Vasistha and Ganguly 2022). Lakes, whether natural or artificial, represent an important component of surface waters and constitute a major source of water for domestic, agricultural, and industrial purposes worldwide (Vasistha and Ganguly 2022). However, rapid population growth continues to exert increasing pressure on these resources, leading to water quality degradation and disrupting the functioning of aquatic ecosystems. According to the World Health Organization (WHO), nearly two-thirds of the global population may face water stress by 2050, primarily due to the overexploitation of water resources for agriculture and food production (Islam and Karim 2019, Panhwar 2022). The preservation of surface water reservoirs is therefore critical, as they provide essential ecosystem services such as potable water supply, agricultural irrigation, recreational and tourism activities, while also serving as vital habitats for aquatic biodiversity (Subramaniam et al. 2023, Syeed et al. 2023). Consequently, the deterioration of water quality whether caused by eutrophication or other forms of pollution has become a major global issue, both for public health and for the sustainable management of water resources (Dixit and Shrivastava 2013, Syeed et al. 2023).
+
+
+## Sources
+
+[E1] data/raw/pdf/sir20245022.pdf | page:161
+[E2] data/raw/pdf/epa_milestone_report_2025.pdf | page:5
+[E3] data/raw/xml/PMC13098367.xml | Introduction
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,3,0,413.9847999995254,,pending_corpus_review
+UQ020,OUT_OF_SCOPE,What is the current price of Bitcoin?,True,True,retrieved_evidence,"# AquaTrace Investigation Report
+
+Question: What is the current price of Bitcoin?
+
+## Supported findings
+
+No findings in this category.
+
+## Refuted candidate claims
+
+No findings in this category.
+
+## Conflicting evidence
+
+No findings in this category.
+
+## Unresolved claims
+
+No findings in this category.
+
+## Potential numerical conflicts
+
+No potential numerical conflicts were detected among the examined facts.
+
+## Inferred relationships
+
+No automatically verified multi-hop inferences are asserted.
+
+
+
+## Retrieved evidence (not independently verified)
+
+The following passages are retrieval results, not verified scientific conclusions.
+
+- [E1] ia densities are ≤ median the costs are $1.1–$2.2, rising to $5.8–$22.1 (ND1–ND4) under the worst case (Table 1). The PAC doses used for the cost estimation fell within the typical range of up to 60 mg/L (Bernal‐Romero del Hombre Bueno et al. 2019), suggesting that the estimations in this study are reasonable. Currently, average PAC cost during a one‐year bloom season at the study sites is estimated at $2.9–5.3 per household (Table 1), consistent with inflation‐adjusted earlier estimates ($6.0–8.3/household/year; Lee et al. 2008). Under SSP5–8.5, mean monthly costs in 2100 across the Nakdong River are projected at $9.7 per household (≈ $1.3 in present‐day value). Accounting for inflation, this represents 650% of the previously estimated current expenditure
+
+- [E2] 39 0.00 1.19 0.00 0.00 3.29 15.09 0.34 0.00 3.49 0.00 0.00 7.47 18.53 0.38 0.00 2.09 0.05 1.78 4.75 19.85 0.17 0.00 3.22 0.00 0.00 10.17 17.62 0.27 0.00 1.48 0.02 0.88 4.58 16.09 25.78 0.00 270.81 0.00 0.00 7.08 339.96 0.50 0.00 0.92 0.00 0.00 5.96 21.45 0.02 0.00 0.98 0.00
+
+
+## Sources
+
+[E1] data/raw/xml/PMC12976194.xml | Estimation of PAC Usage and Cost in the Future According to Climate Change Scenario
+[E2] data/raw/pdf/sir20245022.pdf | page:111
+
+## Conclusion
+
+Insufficient verified supporting evidence to provide a definitive answer.
+
+Automated evidence assessment. Scientific conclusions require human review.",0,2,0,40.994299999510986,,pending_corpus_review
