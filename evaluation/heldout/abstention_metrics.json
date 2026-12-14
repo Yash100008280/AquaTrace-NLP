@@ -1,0 +1,12 @@
+{
+    "negative_questions": 20,
+    "valid_negative_executions": 20,
+    "negative_abstention_rate": 0.95,
+    "negative_non_abstention_rate": 0.05,
+    "positive_abstention_rate": 0.7833333333333333,
+    "positive_non_abstention_rate": 0.21666666666666667,
+    "provisional_balanced_abstention_accuracy": 0.5833333333333333,
+    "mean_latency_ms": 760.7431400000678,
+    "p95_latency_ms": 2036.8991050003387,
+    "evaluation_status": "preliminary"
+}

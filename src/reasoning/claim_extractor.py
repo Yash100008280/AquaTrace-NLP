@@ -13,7 +13,7 @@ class ClaimExtractor:
         "does", "do", "did",
     }
 
-    def __init__(self, min_words=6, max_words=80):
+    def __init__(self, min_words=4, max_words=80):
         self.min_words = min_words
         self.max_words = max_words
 
@@ -56,38 +56,111 @@ class ClaimExtractor:
             if sentence.strip()
         ]
 
-    @staticmethod
-    def decompose_claim(sentence):
-        # Separate independent numerical assertions
-        # from preceding qualitative assertions.
-        pattern = (
-            r"\s+and\s+"
-            r"(?=there\s+(?:are|is|were|was)\s+)"
-        )
+    def decompose_claim(self, sentence):
+        sentence = sentence.strip()
 
-        parts = re.split(
-            pattern,
+        if not sentence:
+            return []
+
+        if "?" in sentence:
+            return []
+
+        # Remove bibliographic reference markers.
+        sentence = re.sub(
+            r"\[\d+(?:\s*[-,]\s*\d+)*\]",
+            "",
             sentence,
-            maxsplit=1,
+        ).strip()
+
+        # Expand domain abbreviations.
+        sentence = re.sub(
+            r"\bHABs?\b",
+            "harmful algal blooms",
+            sentence,
             flags=re.IGNORECASE,
         )
 
-        if len(parts) == 1:
-            return [sentence]
-
-        first = parts[0].strip()
-        second = parts[1].strip()
-
-        # Only apply this rule to numerical clauses.
-        if not re.search(r"\d", second):
-            return [sentence]
-
-        first = first.rstrip(".") + "."
-
-        return [
-            first,
+        # Remove redundant explanatory glosses.
+        sentence = re.sub(
+            r"\bhepatotoxins\s*\(affect the liver\)",
+            "hepatotoxins",
             sentence,
-        ]
+            flags=re.IGNORECASE,
+        )
+
+        # Separate independent clauses conservatively.
+        parts = re.split(
+            r";\s*(?:however,\s*|moreover,\s*|"
+            r"furthermore,\s*|additionally,\s*)?",
+            sentence,
+            flags=re.IGNORECASE,
+        )
+
+        claims = []
+
+        for part in parts:
+            part = part.strip(" ,;")
+
+            if not part:
+                continue
+
+            part = part[0].upper() + part[1:]
+
+            if not part.endswith("."):
+                part += "."
+
+            if re.search(
+                r"\b(?:they|them|their|these|those|it|its)\b",
+                part,
+                re.IGNORECASE,
+            ):
+                continue
+
+            if self.is_valid_claim(part):
+                claims.append(part)
+
+        return list(dict.fromkeys(claims))
+
+    @staticmethod
+    def is_valid_claim(sentence):
+        sentence = sentence.strip()
+        if not sentence or not sentence[0].isupper() or not sentence.endswith("."):
+            return False
+        if sentence.count("(") != sentence.count(")") or sentence.count("[") != sentence.count("]"):
+            return False
+        if re.search(r"\b(?:Fig|U\.S|et al|Table|Section)\.$", sentence, re.I):
+            return False
+        if re.search(
+            r"\b(?:fluorometer|manufacturer|laboratory protocol|click here|"
+            r"provides detailed discussion|harmfulto|oxygendamages|"
+            r"Geological Survey Science Capabilities)\b",
+            sentence,
+            re.I,
+        ):
+            return False
+        return bool(
+            re.search(
+                r"\b(?:is|are|was|were|can|may|caus\w*|promot\w*|increas\w*|"
+                r"reduc\w*|affect\w*|contribut\w*|lead\w*|damag\w*|induc\w*|"
+                r"result\w*|produc\w*|requir\w*|trigger\w*|form\w*)\b",
+                sentence,
+                re.I,
+            )
+        )
+
+    @staticmethod
+    def matches_question_intent(query, sentence):
+        if re.search(r"\b(?:causes?|drivers?|why|triggers?)\b", query, re.I):
+            return bool(
+                re.search(
+                    r"\b(?:caus\w*|trigger\w*|promot\w*|contribut\w*|driv\w*|"
+                    r"favor\w*|favour\w*|lead\w*|responsible for|result from|"
+                    r"associated with|form in)\b",
+                    sentence,
+                    re.I,
+                )
+            )
+        return True
 
     def extract(self, query, evidence, max_claims=5):
         if max_claims <= 0:
@@ -113,6 +186,9 @@ class ClaimExtractor:
                     )
 
                 for sentence in atomic_sentences:
+                    if not self.is_valid_claim(sentence) or not self.matches_question_intent(query, sentence):
+                        continue
+
                     word_count = len(sentence.split())
 
                     if not (self.min_words <= word_count <= self.max_words):
@@ -131,9 +207,10 @@ class ClaimExtractor:
                     ):
                         continue
 
-                    relevance = self.similarity(query, sentence)
+                    expanded = re.sub(r"\bHABs?\b", "harmful algal blooms", sentence, flags=re.I)
+                    relevance = max(self.similarity(query, sentence), self.similarity(query, expanded))
 
-                    if relevance == 0:
+                    if relevance < 0.05:
                         continue
 
                     evidence_score = document.get("evidence_score", 0.0)

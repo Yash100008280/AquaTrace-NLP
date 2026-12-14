@@ -110,6 +110,16 @@ class ClaimVerifier:
             for _, sentence in ranked[:3]
         ]
 
+    @staticmethod
+    def explicit_negation_conflict(claim, evidence):
+        def normalize(text):
+            return ' '.join(re.findall(r'\b\w+\b', text.casefold()))
+        pattern = r'\b(?:do not|does not|did not|not|never)\b'
+        a, b = normalize(claim), normalize(evidence)
+        if bool(re.search(pattern, a)) == bool(re.search(pattern, b)):
+            return False
+        return ' '.join(re.sub(pattern, '', a).split()) == ' '.join(re.sub(pattern, '', b).split())
+
     def verify(
         self,
         claim,
@@ -334,6 +344,12 @@ class ClaimVerifier:
 
             entailment = scores["entailment"]
             contradiction = scores["contradiction"]
+
+            if contradiction >= self.threshold and not self.explicit_negation_conflict(claim, assessment["verification_text"]):
+                assessment["assessment"] = "INCONCLUSIVE"
+                assessment["decision_reason"] = "NLI contradiction lacks explicit matching proposition and negation."
+                assessments.append(assessment)
+                continue
 
             max_support = max(max_support, entailment)
             max_refutation = max(max_refutation, contradiction)

@@ -22,3 +22,71 @@ python -m src.knowledge_graph.graph_enrichment
 ```
 
 These entry points were inspected in the earlier source snapshot; the full fresh-clone rebuild has not been executed. Use a clean processed-data directory for a fresh rebuild, since ingestion can append to existing documents. Back up existing outputs first. Verify counts with `python -m training.analyze_dataset`. Graph construction options and changed sources can alter results. Classification annotations and saved train/validation/test splits should be retained where redistribution permits; otherwise supply lawful access instructions. Do not silently regenerate splits and compare them as if identical.
+
+## Expanded scientific corpus
+
+The final evaluated corpus contains 3,355 chunks from 94 sources.
+
+| Format | Sources | Chunks |
+|---|---:|---:|
+| XML | 76 | 2557 |
+| PDF | 3 | 520 |
+| HTML | 14 | 64 |
+| CSV | 1 | 214 |
+| Total | 94 | 3355 |
+
+### Scientific data access
+
+Scientific source manifests are available in:
+
+- data/provenance/scientific_papers.csv
+- data/provenance/paper_download_manifest.csv
+
+Both tracked manifests match their original local copies
+according to SHA-256 verification.
+
+Download the exact XML articles using the recorded download
+URLs and verify their SHA-256 checksums.
+
+Restore the manifests to their expected locations under data/.
+
+The scientific reconstruction scripts are:
+
+- scripts/extract_papers.py
+- scripts/chunk_papers.py
+
+Local reconstruction successfully processed 76 papers,
+1251 sections and 2557 scientific chunks without failures.
+
+Scientific chunking uses 250 words, 50 words of overlap,
+a minimum of 30 words and normalized-text SHA-256 deduplication.
+
+### Classification dataset
+
+The tracked expanded classification dataset contains:
+
+- Training: 355 examples
+- Validation: 80 examples
+- Testing: 73 examples
+- Total: 508 examples
+
+Annotations are AI-assisted and not independently human verified.
+
+### Reproducibility limitations
+
+The final corpus additionally requires schema normalization,
+merging and targeted HTML cleaning.
+
+Exact end-to-end reconstruction in a fresh clone remains unverified.
+
+Do not overwrite the frozen corpus by rerunning the original
+preprocessing pipeline.
+
+Source attribution is documented in docs/SCIENTIFIC_SOURCES.md.
+Redistribution permissions require review before publication.
+
+Local validation results:
+
+- Dependency check: PASS
+- Regression tests: 335 passed
+- Frozen snapshot validation: PASS

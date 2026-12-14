@@ -72,3 +72,18 @@ outputs/evaluation/annotation/
 # Prediction exports containing duplicated source text
 outputs/evaluation/expanded/*/*_predictions.csv
 
+
+# Temporary files and local backups
+*.bak
+*_debug.txt
+*_backup_*.csv
+evaluation/retrieval_backup_*/
+__pycache__/
+*.pyc
+
+# Local environment and credentials
+.venv/
+.env
+.env.*
+!.env.example
+

@@ -39,7 +39,7 @@ class FakeNLI:
 
     def compare(self, premise, hypothesis):
 
-        if premise == "support":
+        if premise in ("support", "Microcystins are hepatotoxins."):
 
             scores = {
 
@@ -50,7 +50,7 @@ class FakeNLI:
                 "neutral": 0.01
             }
 
-        elif premise == "refute":
+        elif premise in ("refute", "Microcystins are not hepatotoxins."):
 
             scores = {
 
@@ -138,10 +138,8 @@ def test_supported():
 def test_refuted():
 
     result = verifier([
-
-        document("refute")
-
-    ]).verify("Example claim")
+        document("Microcystins are not hepatotoxins.")
+    ]).verify("Microcystins are hepatotoxins.")
 
     assert result["verdict"] == "REFUTED"
 
@@ -149,14 +147,38 @@ def test_refuted():
 def test_conflicting():
 
     result = verifier([
-
-        document("support", "D1", "a.pdf"),
-
-        document("refute", "D2", "b.pdf")
-
-    ]).verify("Example claim")
+        document("Microcystins are hepatotoxins.", "D1", "a.pdf"),
+        document("Microcystins are not hepatotoxins.", "D2", "b.pdf")
+    ]).verify("Microcystins are hepatotoxins.")
 
     assert result["verdict"] == "CONFLICTING"
+
+
+def test_nli_contradiction_without_explicit_negation():
+
+    result = verifier([
+        document("refute")
+    ]).verify("Example claim")
+
+    assert result["verdict"] == "INSUFFICIENT_EVIDENCE"
+    assert result["max_refutation"] == 0.0
+    assert result["assessments"][0]["assessment"] == "INCONCLUSIVE"
+
+
+def test_negation_with_different_proposition():
+
+    assert not ClaimVerifier.explicit_negation_conflict(
+        "Microcystins are hepatotoxins.",
+        "Cyanobacteria are not hepatotoxins."
+    )
+
+
+def test_matching_explicit_negation():
+
+    assert ClaimVerifier.explicit_negation_conflict(
+        "Microcystins are hepatotoxins.",
+        "Microcystins are not hepatotoxins."
+    )
 
 
 def test_neutral():

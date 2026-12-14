@@ -132,6 +132,28 @@ class QueryAnalyzer:
             if entity["type"] == "PARAMETER"
         })
 
+        plural_parameters = {
+            r"\bwater temperatures\b": "water_temperature",
+            r"\bphosphorus concentrations\b": "phosphorus",
+            r"\bnitrogen concentrations\b": "nitrogen",
+            r"\bmicrocystins\b": "microcystin",
+            r"\bchlorophyll[- ]a concentrations\b": "chlorophyll_a"
+        }
+
+        for pattern, canonical in plural_parameters.items():
+            if re.search(pattern, query, re.IGNORECASE):
+                if canonical == "phosphorus" and any(
+                    p in parameters for p in [
+                        "total_phosphorus",
+                        "dissolved_phosphorus"
+                    ]
+                ):
+                    continue
+
+                parameters.append(canonical)
+
+        parameters = sorted(set(parameters))
+
         locations = sorted({
 
             entity["canonical"]

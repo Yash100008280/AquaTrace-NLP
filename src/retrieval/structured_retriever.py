@@ -92,6 +92,12 @@ class StructuredRetriever:
         parameters = constraints["parameters"]
 
         if not parameters:
+            if (
+                constraints.get("numerical_constraints")
+                or constraints.get("numerical_parse_failed")
+            ):
+                return "UNKNOWN"
+
             return "MATCH"
 
         parameter = fact.get("parameter")
@@ -99,7 +105,15 @@ class StructuredRetriever:
         if not parameter:
             return "UNKNOWN"
 
-        if parameter in parameters:
+        expanded = set(parameters)
+
+        if "phosphorus" in expanded:
+            expanded.update({
+                "total_phosphorus",
+                "dissolved_phosphorus"
+            })
+
+        if parameter in expanded:
             return "MATCH"
 
         return "MISMATCH"
@@ -175,6 +189,9 @@ class StructuredRetriever:
         numerical = constraints[
             "numerical_constraints"
         ]
+
+        if constraints.get("numerical_parse_failed"):
+            return "UNKNOWN"
 
         if not numerical:
             return "MATCH"

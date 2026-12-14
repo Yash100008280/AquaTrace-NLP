@@ -1,352 +1,256 @@
 # AquaTrace NLP
 
-**An Adaptive Multi-Document Water Quality Investigation and Evidence Verification System**
+An intelligent multi-document scientific investigation system
+for harmful algal blooms (HABs) and water quality.
 
-## Project Overview
+**Author:** Yash Chinnannavar
+**Programme:** M.Sc. Applied Data Science and AI
+**University:** SRH University Heidelberg
+**Module:** Natural Language Processing
 
-AquaTrace NLP is an experimental Natural Language Processing system developed for investigating water quality, harmful algal blooms (HABs), cyanobacteria, environmental monitoring and associated health impacts.
+## Project objective
 
-The system combines classical NLP, transformer-based language understanding, information retrieval, knowledge graphs, adaptive query routing and evidence verification within an interactive Streamlit application.
+AquaTrace NLP integrates classical NLP, transformer models,
+information retrieval, knowledge graphs, numerical reasoning
+and evidence-based claim verification.
 
-## Academic Context
+The system investigates environmental questions using
+scientific publications, government reports, web documents
+and water-quality measurements.
 
-- **Author:** Yash Chinnannavar
-- **University:** SRH University Heidelberg
-- **Programme:** M.Sc. Applied Data Science & AI
-- **Module:** Natural Language Processing
-- **Project type:** Individual examination project
+## Features
 
-## Implemented Features
+- PDF, HTML, CSV and scientific XML processing
+- Text normalization, chunking and deduplication
+- TF-IDF and BM25 implemented from scratch
+- Sentence Transformer embeddings and FAISS indexing
+- Fine-tuned DistilBERT document classification
+- Hybrid named entity recognition
+- Knowledge graph construction and retrieval
+- Adaptive query routing
+- Reciprocal rank fusion and cross-encoder reranking
+- Multi-hop evidence retrieval
+- Structured numerical retrieval
+- Context-aware contradiction detection
+- Natural language inference and claim verification
+- Corrective retrieval and evidence-based abstention
+- Interactive Streamlit application
 
-- PDF, HTML and CSV document ingestion.
-- Text preprocessing, chunking and duplicate detection.
-- Custom TF-IDF, cosine similarity and BM25 implementations.
-- Semantic retrieval using Sentence Transformers and FAISS.
-- Supervised classification using Logistic Regression and DistilBERT.
-- Hybrid scientific named entity recognition.
-- Scientific measurement, unit and temporal context extraction.
-- Knowledge graph construction using NetworkX.
-- Graph-based retrieval and multi-hop investigation.
-- Adaptive query routing and hybrid retrieval.
-- Reciprocal rank fusion and cross-encoder reranking.
-- Natural Language Inference using DistilRoBERTa.
-- Claim extraction, corrective retrieval and evidence verification.
-- Context-aware contradiction detection.
-- Evidence-based answer generation and abstention.
-- Interactive Streamlit application.
+## System architecture
 
-## System Architecture
-
-```mermaid
-flowchart TD
-    A[PDF / HTML / CSV] --> B[Document Ingestion]
-    B --> C[Preprocessing and Chunking]
-    C --> D[Lexical Index]
-    C --> E[Semantic Index]
-    C --> F[Entity and Fact Extraction]
-    F --> G[Knowledge Graph]
-    H[User Query] --> I[Query Analysis]
-    I --> J[Adaptive Retrieval]
-    D --> J
-    E --> J
-    G --> J
-    J --> K[Rank Fusion and Reranking]
-    K --> L[Evidence Aggregation]
-    L --> M[Claim Extraction]
-    M --> N[Context Checks and NLI Verification]
-    N --> O[Evidence Report or Abstention]
-    O --> P[Streamlit Interface]
-```
-
-## Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming language | Python |
-| Classical NLP | Custom implementations, scikit-learn |
-| Deep learning | PyTorch |
-| Transformer models | Hugging Face Transformers |
-| Semantic embeddings | Sentence Transformers |
-| Vector search | FAISS |
-| Knowledge graph | NetworkX |
-| Graph visualization | PyVis |
-| User interface | Streamlit |
-| Data processing | Pandas, NumPy |
-| Automated testing | Pytest |
+    PDF / HTML / CSV / XML
+              |
+      Document Processing
+              |
+       Normalized Chunks
+              |
+      Language Understanding
+              |
+    BM25 / Semantic / Graph / Structured
+              |
+       Fusion and Reranking
+              |
+      Multi-hop Investigation
+              |
+      Evidence Aggregation
+              |
+      Claim Verification
+              |
+    Cited Findings or Abstention
+              |
+       Streamlit Application
 
 ## Dataset
 
-The environmental corpus includes documents and structured records obtained from public environmental and scientific organizations, including EPA, NOAA, USGS and the Water Quality Portal.
+| Source format | Documents | Chunks |
+|---|---:|---:|
+| Scientific XML | 76 | 2557 |
+| PDF | 3 | 520 |
+| HTML | 14 | 64 |
+| CSV | 1 | 214 |
+| Total | 94 | 3355 |
 
-| Dataset statistic | Value |
+Additional corpus statistics:
+
+- Entity mentions: 49191
+- Numerical facts: 283
+- Knowledge graph nodes: 4613
+- Knowledge graph edges: 496
+
+## Classification
+
+Six environmental categories:
+
+- CAUSES_DRIVERS
+- GENERAL_BACKGROUND
+- HEALTH_IMPACTS
+- MITIGATION_POLICY
+- MONITORING_FORECASTING
+- WATER_QUALITY
+
+The expanded dataset contains 508 AI-assisted labeled examples,
+split by document into 355 training, 80 validation and
+73 test examples.
+
+| Model | Validation Macro F1 | Test Accuracy | Test Macro F1 |
+|---|---:|---:|---:|
+| TF-IDF + Logistic Regression | 47.68% | 67.12% | 67.06% |
+| Fine-tuned DistilBERT | 61.40% | 68.49% | 64.34% |
+
+DistilBERT was selected using validation macro F1.
+The classical baseline achieved higher test macro F1.
+
+## Held-out retrieval results
+
+60 questions, six categories and seven retrieval strategies.
+
+| Strategy | Known Recall@5 | MRR | Mean Latency |
+|---|---:|---:|---:|
+| BM25 | 76.67% | 0.6894 | 4.51 ms |
+| Semantic | 38.33% | 0.2742 | 8.77 ms |
+| Graph | 0.00% | 0.0000 | 0.95 ms |
+| Hybrid | 65.00% | 0.4606 | 13.39 ms |
+| Adaptive | 55.83% | 0.3733 | 11.16 ms |
+| Hybrid + Reranker | 71.67% | 0.5411 | 69.65 ms |
+| Adaptive + Reranker | 62.50% | 0.4942 | 55.64 ms |
+
+BM25 achieved the strongest held-out known evidence recall.
+Additional architectural complexity did not consistently
+improve retrieval performance.
+
+Reference evidence judgments are non-exhaustive.
+
+## End-to-end evaluation
+
+| Metric | Result |
 |---|---:|
-| Source files | 18 |
-| Processed chunks | 800 |
-| PDF chunks | 520 |
-| CSV chunks | 214 |
-| HTML chunks | 66 |
-| Exact duplicate chunks | 0 |
-| Labeled classification examples | 218 |
-| Classification categories | 6 |
+| Answerable questions | 60 |
+| Execution errors | 0 |
+| Fully correct direct answers | 0 |
+| Partially correct direct answers | 10 |
+| Not directly correct | 50 |
+| Answerable-query abstention | 78.33% |
+| Proposed unanswerable-query abstention | 95.00% |
+| Mean known citation recall | 56.67% |
+| Mean answer latency | 1098.85 ms |
+| Maximum observed process RAM | 1784.33 MB |
+| Peak allocated GPU memory | 557.00 MB |
 
-### Classification Categories
-
-1. MONITORING_FORECASTING
-2. WATER_QUALITY
-3. HEALTH_IMPACTS
-4. MITIGATION_POLICY
-5. GENERAL_BACKGROUND
-6. CAUSES_DRIVERS
-
-Dataset provenance and preparation instructions are available in [DATA_ACCESS.md](docs/DATA_ACCESS.md) and `data/download_manifest.csv`.
-
-Raw documents, generated indexes and large model checkpoints are excluded from Git. These resources must be downloaded or regenerated before running the complete investigation pipeline.
+Answer correctness assessments are preliminary and AI-assisted.
+Independent human verification remains outstanding.
 
 ## Installation
 
-### 1. Clone the repository
+The evaluated local environment used:
 
-```bash
-git clone https://github.com/Yash100008280/AquaTrace-NLP.git
-cd AquaTrace-NLP
-```
+- Windows
+- Python 3.14.4
+- NVIDIA RTX 4050 Laptop GPU with 6 GB VRAM
+- 16 GB system RAM
+- CUDA-enabled PyTorch
+- FAISS CPU
 
-### 2. Create a virtual environment
+Clone the repository:
 
-```bash
-python -m venv .venv
-```
+    git clone https://github.com/Yash100008280/AquaTrace-NLP.git
+    cd AquaTrace-NLP
 
-Activate on Windows:
+Create a virtual environment:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+    python -m venv .venv
+    .venv/Scripts/Activate.ps1
 
-Activate on Linux or macOS:
+Install the evaluated CUDA-enabled PyTorch build:
 
-```bash
-source .venv/bin/activate
-```
+    python -m pip install torch==2.15.0+cu132 --index-url https://download.pytorch.org/whl/cu132
 
-### 3. Install dependencies
+Install the remaining dependencies:
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
+    python -m pip install -r requirements.txt
+    python -m pip check
 
-The development environment was tested using Python 3.14.4, PyTorch with CUDA support, 16 GB RAM and an NVIDIA GeForce RTX 4050 Laptop GPU.
+These installation instructions require fresh-environment
+verification.
 
-Dependency compatibility may vary across operating systems and Python versions. The PyTorch installation must match the target CPU or CUDA environment.
+## Data and model preparation
 
-### 4. Prepare the dataset
+Raw documents, generated indexes and trained model checkpoints
+are excluded from Git.
 
-Follow [DATA_ACCESS.md](docs/DATA_ACCESS.md) to obtain the source documents and regenerate the required processed datasets and retrieval indexes.
+Consult [Data Access](docs/DATA_ACCESS.md) for source manifests,
+dataset preparation and reconstruction limitations.
 
-Pretrained transformer models may be downloaded during initial execution.
+The tracked classification splits can be used to train
+the classification models:
 
-### 5. Launch the application
-
-```bash
-python -m streamlit run app.py
-```
-
-Open the local Streamlit address displayed in the terminal, normally:
-
-http://localhost:8501
-
-## Example Investigation Queries
-
-- What is microcystin?
-- What causes harmful algal blooms in Lake Erie?
-- How does agricultural runoff affect water quality?
-- What are the health impacts of cyanobacterial toxins?
-- How are harmful algal blooms monitored and forecast?
-
-The application retrieves environmental evidence and attempts to verify extracted claims. Unsupported claims are reported as unresolved rather than presented as established facts.
-
-## Experimental Evaluation
-
-### Classification
-
-| Experiment | Model | Validation Accuracy | Macro F1 |
-|---|---|---:|---:|
-| E1 | TF-IDF + Logistic Regression | 46.67% | 0.4278 |
-| E2 | DistilBERT, 3 epochs | 26.67% | 0.0702 |
-| E2b | DistilBERT, 8 epochs | 40.00% | 0.1786 |
-| E2c | Weighted DistilBERT, 8 epochs | 46.67% | 0.3687 |
-
-The classical baseline achieved the highest observed macro F1. The results are limited by the small validation dataset and class imbalance.
-
-### Retrieval Evaluation at K=20
-
-| Method | Precision | Recall | F1 |
-|---|---:|---:|---:|
-| BM25 | 0.6500 | 0.8125 | 0.7222 |
-| Semantic | 0.3500 | 0.4375 | 0.3889 |
-| Graph | 0.0000 | 0.0000 | 0.0000 |
-| Hybrid | 0.7500 | 0.9375 | 0.8333 |
-| Adaptive | 0.6500 | 0.8125 | 0.7222 |
-| Hybrid + Reranking | 0.7500 | 0.9375 | 0.8333 |
-| Adaptive + Reranking | 0.6500 | 0.8125 | 0.7222 |
-
-These retrieval results are based on one annotated evaluation query and must not be interpreted as general retrieval performance.
-
-### Knowledge Graph
-
-| Metric | Value |
-|---|---:|
-| Nodes | 1,612 |
-| Edges | 4 |
-| Isolated nodes | 1,604 |
-| Missing edge provenance | 0 |
-| Self-loops | 0 |
-
-The sparse graph limits relationship-based retrieval and multi-hop reasoning.
-
-### Evidence Verification Case Study
-
-For the question "What is microcystin?", standard verification produced two supported claims, one unresolved claim and one cited source.
-
-The independent-source verification configuration abstained because sufficient corroborating evidence was not found.
-
-This case study demonstrates verification and abstention behavior, not general factual accuracy.
-
-## Automated Testing
-
-Run the test suite:
-
-```bash
-python -m pytest -q --tb=short
-```
-
-Final recorded regression result:
-
-```text
-332 passed in 9.57s
-```
-
-All existing automated tests passed on the development machine on 14 December 2026.
-
-The recorded output is available in `outputs/evaluation/final_test_results.txt`.
-
-## Repository Structure
-
-```text
-AquaTrace-NLP/
-├── configs/
-├── data/
-├── docs/
-├── evaluation/
-├── experiments/
-├── outputs/
-├── scripts/
-├── src/
-├── tests/
-├── training/
-├── .gitignore
-├── AI_USAGE.md
-├── app.py
-├── README.md
-└── requirements.txt
-```
-
-## Technical Documentation
-
-- [System Architecture](docs/ARCHITECTURE.md)
-- [Methodology](docs/METHODOLOGY.md)
-- [Dataset Access](docs/DATA_ACCESS.md)
-- [Experimental Evaluation](docs/EVALUATION.md)
-- [Limitations](docs/LIMITATIONS.md)
-- [User Guide](docs/USER_GUIDE.md)
-
-## Limitations
-
-- Limited labeled classification data and class imbalance.
-- Retrieval evaluation based on one annotated query.
-- Sparse knowledge graph connectivity.
-- Incomplete scientific relationship extraction.
-- Limited numerical claim verification.
-- General-purpose transformer models may misunderstand scientific terminology.
-- Independent source corroboration is not always available.
-- NLI confidence does not guarantee factual correctness.
-- Fresh-clone reproducibility has not been independently verified.
-
-AquaTrace NLP is an academic research prototype, not a validated environmental monitoring or public health decision-support system.
-
-## AI Usage Declaration
-
-ChatGPT was used for conceptual learning, architecture planning, implementation assistance, debugging, test development and documentation.
-
-AI-assisted contributions, engineering decisions, verification activities and limitations are documented in [AI_USAGE.md](AI_USAGE.md).
-
-## Project Status
-
-The planned implementation phases have been developed, the application has been tested locally, and the existing automated regression suite passes.
-
-Experimental limitations and remaining reproducibility requirements are explicitly documented.
-
-## Acknowledgements
-
-SRH University Heidelberg, NLP course materials, EPA, NOAA, USGS, the Water Quality Portal and the open-source NLP community.
-## Expanded Scientific Classification
-
-### Dataset
-
-| Statistic | Value |
-|---|---:|
-| Scientific papers | 76 |
-| Extracted sections | 1251 |
-| Scientific chunks | 2557 |
-| AI-reviewed passages | 600 |
-| Accepted candidates | 508 |
-| Training samples | 355 |
-| Validation samples | 80 |
-| Test samples | 73 |
-| Document ID leakage | 0 |
-| Chunk ID leakage | 0 |
-
-### Expanded Model Results
-
-| Model | Validation Accuracy | Validation Macro F1 | Test Accuracy | Test Macro F1 |
-|---|---:|---:|---:|---:|
-| TF-IDF + Logistic Regression | 60.00% | 0.4768 | 67.12% | 0.6706 |
-| DistilBERT | 63.75% | 0.6140 | 68.49% | 0.6434 |
-
-DistilBERT was selected using validation macro F1.
-The best checkpoint was obtained at epoch 3.
-
-### Reproduce Classification Experiments
-
-With the expanded candidate dataset available, run:
-
-    python -m scripts.prepare_expanded_dataset
     python -m training.train_expanded_tfidf
     python -m training.train_expanded_distilbert
-    python -m scripts.compare_expanded_models
 
-### Run the Application
+The full investigation application requires the processed
+corpus, retrieval indexes, graph and trained model artifacts.
+
+Exact fresh-clone reconstruction has not yet been verified.
+
+## Run the application
+
+After preparing the required data and model artifacts:
 
     python -m streamlit run app.py
 
-Select Scientific Investigation or Passage Classification
-from the sidebar.
+Open http://localhost:8501 in your browser.
 
-Both TF-IDF and DistilBERT classifiers are supported.
-Model checkpoints must be generated locally.
+Example investigation questions:
 
-### Scientific Limitations
+- What are the causes of harmful algal blooms?
+- What are microcystins?
+- Find total phosphorus measurements above 0.1 mg/L in 2021.
+- Find dissolved phosphorus below 0.05 mg/L in 2022.
 
-The expanded dataset uses AI-proposed reference labels.
-Independent human verification was not completed.
+## Testing
 
-Reported metrics measure agreement with AI-proposed labels,
-not independently established scientific accuracy.
+    python -m pytest -q
 
-The 50 percent low-confidence warning threshold is heuristic.
+Final local regression result: 335 tests passed.
 
-Scientific source attribution:
-[SCIENTIFIC_SOURCES.md](docs/SCIENTIFIC_SOURCES.md).
+Validate the frozen evaluation snapshot:
 
-Final regression testing: 332 tests passed in 9.70 seconds.
+    python -c "from evaluation.heldout.benchmark import validate_snapshot; validate_snapshot()"
+
+Snapshot validation passed in the evaluated environment.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Methodology](docs/METHODOLOGY.md)
+- [Data Access](docs/DATA_ACCESS.md)
+- [Evaluation](docs/EVALUATION.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [User Guide](docs/USER_GUIDE.md)
+- [Scientific Sources](docs/SCIENTIFIC_SOURCES.md)
+- [AI Usage](AI_USAGE.md)
+
+## Evaluation artifacts
+
+- evaluation/heldout/
+- evaluation/retrieval_v2/
+- outputs/evaluation/expanded/
+- outputs/evaluation/final_regression_results.txt
+
+## Responsible use
+
+AquaTrace NLP is an experimental academic prototype.
+
+It is not a validated environmental forecasting, regulatory,
+medical or public-health decision-making system.
+
+Scientific interpretations require qualified human review.
+
+## Current limitations
+
+The system demonstrates the implemented NLP techniques but
+does not yet achieve reliable direct scientific answering.
+
+Independent benchmark verification, source redistribution
+review and exact fresh-clone reproducibility remain incomplete.
+
+Negative experimental results are retained transparently.

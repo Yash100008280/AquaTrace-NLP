@@ -87,6 +87,28 @@ class QueryConstraintExtractor:
                 "normalized_unit": normalized_unit
             })
 
+        comparison_pattern = re.compile(
+            r"(?:\b(?:less than|below|under|greater than|"
+            r"above|at most|at least|equal to)\b|"
+            r"<=|>=|<|>|=|\u2264|\u2265)"
+            r"\s*[+-]?\d",
+            re.IGNORECASE
+        )
+
+        comparison_starts = {
+            match.start()
+            for match in comparison_pattern.finditer(query)
+        }
+
+        parsed_starts = {
+            match.start()
+            for match in NUMBER_PATTERN.finditer(query)
+        }
+
+        numerical_parse_failed = bool(
+            comparison_starts - parsed_starts
+        )
+
         years = sorted({
 
             int(date["date"][:4])
@@ -134,6 +156,8 @@ class QueryConstraintExtractor:
             "numerical_constraints": (
                 numerical_constraints
             ),
+
+            "numerical_parse_failed": numerical_parse_failed,
 
             "primary_intent": (
                 analysis["primary_intent"]

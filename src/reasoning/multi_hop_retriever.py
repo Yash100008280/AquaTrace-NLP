@@ -1,4 +1,4 @@
-
+﻿
 from time import perf_counter
 
 from src.reasoning.query_decomposer import (
@@ -190,7 +190,7 @@ class MultiHopRetriever:
                     ).get("results", [])
 
                     if fact.get("constraint_status")
-                    == "matched"
+                    == "MATCH"
                 ]
 
                 status = (
@@ -325,3 +325,4 @@ class MultiHopRetriever:
                 perf_counter() - start
             ) * 1000
         }
+

@@ -5,7 +5,8 @@ class AnswerGenerator:
         self,
         query,
         verified_claims,
-        contradictions=None
+        contradictions=None,
+        retrieved_evidence=None
     ):
 
         citations = {}
@@ -219,9 +220,60 @@ class AnswerGenerator:
             "No automatically verified multi-hop "
             "inferences are asserted.",
             "",
-            "## Sources",
             ""
         ])
+
+
+        fallback_evidence = []
+
+        if not findings["SUPPORTED"]:
+
+            lines.extend([
+                "",
+                "## Retrieved evidence (not independently verified)",
+                "",
+                "The following passages are retrieval results, "
+                "not verified scientific conclusions.",
+                ""
+            ])
+
+            seen_sources = set()
+
+            for item in retrieved_evidence or []:
+
+                source = item.get("source_path")
+                text = item.get("text")
+
+                if not source or not isinstance(text, str):
+                    continue
+
+                if not text.strip() or source in seen_sources:
+                    continue
+
+                citation_id = register_citation(item)
+
+                fallback_evidence.append({
+                    **item,
+                    "citation_id": citation_id,
+                    "verification_status": "UNVERIFIED"
+                })
+
+                seen_sources.add(source)
+
+                excerpt = " ".join(text.split())
+
+                lines.append(
+                    f"- [{citation_id}] {excerpt}"
+                )
+                lines.append("")
+
+                if len(fallback_evidence) >= 3:
+                    break
+
+            if not fallback_evidence:
+                lines.append("No usable passages retrieved.")
+
+        lines.extend(["", "## Sources", ""])
 
         for citation in citations.values():
 
@@ -261,5 +313,14 @@ class AnswerGenerator:
                 findings["SUPPORTED"]
             ),
             "abstained": abstained,
+            "fallback_evidence": fallback_evidence,
+            "fallback_count": len(fallback_evidence),
+            "answer_type": (
+                "verified_findings"
+                if not abstained
+                else "retrieved_evidence"
+                if fallback_evidence
+                else "abstention"
+            ),
             "requires_human_review": True
         }

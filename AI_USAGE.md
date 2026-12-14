@@ -264,3 +264,92 @@ A human review dataset of 165 passages was prepared, but independent manual veri
 No AI-generated labels are claimed to be human-verified.
 
 Final regression test result: 332 tests passed.
+
+## Final AI usage disclosure
+
+### AI tools
+
+ChatGPT was used as an AI-assisted development, learning,
+debugging and documentation tool throughout AquaTrace NLP.
+
+### AI-assisted activities
+
+| Activity | AI contribution |
+|---|---|
+| Project planning | Architecture and implementation guidance |
+| Dataset engineering | Source discovery and preprocessing guidance |
+| Scientific annotation | Proposed labels and annotation review |
+| Classical NLP | TF-IDF and BM25 implementation assistance |
+| Transformer models | Model selection and training assistance |
+| Knowledge graph | Entity and relationship extraction guidance |
+| Retrieval | Fusion, reranking and adaptive routing |
+| Scientific reasoning | Claim extraction and verification logic |
+| Application | Streamlit implementation assistance |
+| Debugging | Error diagnosis and proposed code corrections |
+| Evaluation | Benchmark design, metrics and failure analysis |
+| Documentation | README and technical documentation drafts |
+
+### Dataset annotation
+
+AI-assisted annotation and review contributed to the expanded
+classification dataset containing 508 accepted examples.
+
+These annotations have not received independent human
+verification and should not be treated as expert ground truth.
+
+### Evaluation assistance
+
+ChatGPT assisted with:
+
+- Development retrieval relevance judgments.
+- Preparation of 60 held-out questions.
+- Review of 70 reference evidence associations.
+- Preparation of 20 proposed unanswerable questions.
+- Preliminary direct answer correctness assessment.
+- Retrieval ablation and graph failure analysis.
+- Interpretation of classification and resource metrics.
+
+Independent human evaluation remains outstanding.
+
+### Experimental integrity
+
+Experimental metrics were obtained from locally executed
+Python scripts and terminal outputs.
+
+Negative results were retained, including:
+
+- Zero known evidence recall for graph retrieval.
+- Lower hybrid retrieval recall compared with BM25.
+- Zero fully correct direct answers in preliminary review.
+- Excessive abstention on answerable questions.
+
+The held-out results were retained without post-test
+production-code tuning.
+
+Regression tests were updated to reflect the existing
+conservative contradiction verification policy.
+
+### Local validation
+
+The following results were observed locally:
+
+- 335 regression tests passed.
+- Dependency compatibility check passed.
+- Frozen evaluation snapshot validation passed.
+- Scientific extraction processed 76 papers successfully.
+- Scientific chunking produced 2557 chunks.
+
+These checks do not establish scientific correctness
+or complete fresh-clone reproducibility.
+
+### Responsibility and limitations
+
+AI-generated code, annotations and recommendations may
+contain errors, biases and unsupported assumptions.
+
+The student is responsible for reviewing the implementation,
+understanding the methods, validating experimental results
+and accurately reporting limitations.
+
+AI-assisted evaluation is not equivalent to independent
+human or scientific expert verification.

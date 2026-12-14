@@ -9,6 +9,9 @@ from collections import Counter
 from src.language_understanding.fact_extractor import (
     ScientificFactExtractor
 )
+from src.language_understanding.csv_fact_extractor import (
+    extract_csv_facts
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -95,9 +98,10 @@ def main():
 
             chunk = json.loads(line)
 
-            facts = extractor.extract(
-                chunk["text"]
-            )
+            if chunk.get("source_type") == "csv":
+                facts = extract_csv_facts(chunk)
+            else:
+                facts = extractor.extract(chunk["text"])
 
             for fact in facts:
 
