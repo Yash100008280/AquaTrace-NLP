@@ -108,3 +108,30 @@ public domain, except separately copyrighted material.
 Source references do not establish blanket redistribution
 permission. Exact CSV download parameters, individual rights
 exceptions and byte-identical reconstruction remain unverified.
+
+## Frozen Evaluation Dataset Availability
+
+The final corpus contains 3,355 chunks from 94 sources.
+
+- 76 scientific XML sources have recorded CC BY 4.0 licenses.
+- 18 legacy government and water-quality sources lack explicit license metadata.
+- Third-party content and redistribution exceptions have not been fully reviewed.
+
+The following frozen files are retained locally pending redistribution review:
+
+- evaluation/heldout/heldout_questions.csv
+- evaluation/heldout/human_review.csv
+- evaluation/heldout/reference_evidence.csv
+- evaluation/retrieval_v2/relevance_preliminary.csv
+- data/processed/chunks.jsonl
+- data/processed/facts.jsonl
+
+All local frozen source and dataset hashes were verified successfully.
+A clean Windows Git checkout reproduced all 78 evaluated source-file hashes
+and all packaged evaluation dependency hashes.
+
+Exact end-to-end reconstruction from public sources has not been verified.
+Consequently, the repository alone cannot currently reproduce the complete
+frozen evaluation.
+
+Independent human verification remains incomplete.
