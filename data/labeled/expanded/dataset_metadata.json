@@ -1,0 +1,38 @@
+{
+    "total_samples": 508,
+    "unique_documents": 71,
+    "label2id": {
+        "CAUSES_DRIVERS": 0,
+        "HEALTH_IMPACTS": 1,
+        "MONITORING_FORECASTING": 2,
+        "MITIGATION_POLICY": 3,
+        "WATER_QUALITY": 4,
+        "GENERAL_BACKGROUND": 5
+    },
+    "class_weights": {
+        "CAUSES_DRIVERS": 0.687984496124031,
+        "HEALTH_IMPACTS": 0.857487922705314,
+        "MONITORING_FORECASTING": 0.7395833333333334,
+        "MITIGATION_POLICY": 1.0380116959064327,
+        "WATER_QUALITY": 2.2756410256410255,
+        "GENERAL_BACKGROUND": 1.5990990990990992
+    },
+    "class_weights_array": [
+        0.687984496124031,
+        0.857487922705314,
+        0.7395833333333334,
+        1.0380116959064327,
+        2.2756410256410255,
+        1.5990990990990992
+    ],
+    "split_sizes": {
+        "train": 355,
+        "val": 80,
+        "test": 73
+    },
+    "annotation_type": "AI_PROPOSED",
+    "human_verified": false,
+    "random_state": 42,
+    "document_leakage": 0,
+    "chunk_leakage": 0
+}

@@ -1,0 +1,32 @@
+{
+    "model": "DistilBERT",
+    "base_model": "distilbert-base-uncased",
+    "annotation_type": "AI_PROPOSED",
+    "human_verified": false,
+    "training_samples": 355,
+    "training_time_seconds": 76.06767910002964,
+    "epochs": 6,
+    "best_epoch": 3,
+    "batch_size": 8,
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "device": "cuda",
+    "validation": {
+        "accuracy": 0.6375,
+        "precision_macro": 0.6016058016058016,
+        "recall_macro": 0.6745242076763817,
+        "f1_macro": 0.6139609986853252,
+        "f1_weighted": 0.6390154357605449,
+        "samples": 80,
+        "inference_time_seconds": 0.14601460000267252
+    },
+    "test": {
+        "accuracy": 0.684931506849315,
+        "precision_macro": 0.6386243386243385,
+        "recall_macro": 0.6587580061264272,
+        "f1_macro": 0.643438489990214,
+        "f1_weighted": 0.6822103892014143,
+        "samples": 73,
+        "inference_time_seconds": 0.1575614000321366
+    }
+}

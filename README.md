@@ -290,3 +290,63 @@ Experimental limitations and remaining reproducibility requirements are explicit
 ## Acknowledgements
 
 SRH University Heidelberg, NLP course materials, EPA, NOAA, USGS, the Water Quality Portal and the open-source NLP community.
+## Expanded Scientific Classification
+
+### Dataset
+
+| Statistic | Value |
+|---|---:|
+| Scientific papers | 76 |
+| Extracted sections | 1251 |
+| Scientific chunks | 2557 |
+| AI-reviewed passages | 600 |
+| Accepted candidates | 508 |
+| Training samples | 355 |
+| Validation samples | 80 |
+| Test samples | 73 |
+| Document ID leakage | 0 |
+| Chunk ID leakage | 0 |
+
+### Expanded Model Results
+
+| Model | Validation Accuracy | Validation Macro F1 | Test Accuracy | Test Macro F1 |
+|---|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression | 60.00% | 0.4768 | 67.12% | 0.6706 |
+| DistilBERT | 63.75% | 0.6140 | 68.49% | 0.6434 |
+
+DistilBERT was selected using validation macro F1.
+The best checkpoint was obtained at epoch 3.
+
+### Reproduce Classification Experiments
+
+With the expanded candidate dataset available, run:
+
+    python -m scripts.prepare_expanded_dataset
+    python -m training.train_expanded_tfidf
+    python -m training.train_expanded_distilbert
+    python -m scripts.compare_expanded_models
+
+### Run the Application
+
+    python -m streamlit run app.py
+
+Select Scientific Investigation or Passage Classification
+from the sidebar.
+
+Both TF-IDF and DistilBERT classifiers are supported.
+Model checkpoints must be generated locally.
+
+### Scientific Limitations
+
+The expanded dataset uses AI-proposed reference labels.
+Independent human verification was not completed.
+
+Reported metrics measure agreement with AI-proposed labels,
+not independently established scientific accuracy.
+
+The 50 percent low-confidence warning threshold is heuristic.
+
+Scientific source attribution:
+[SCIENTIFIC_SOURCES.md](docs/SCIENTIFIC_SOURCES.md).
+
+Final regression testing: 332 tests passed in 9.70 seconds.

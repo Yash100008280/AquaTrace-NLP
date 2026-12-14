@@ -5,6 +5,7 @@ import streamlit as st
 from src.reasoning.investigation_engine import InvestigationEngine
 from src.ui.answer_view import render_answer
 from src.ui.citation_view import render_citations
+from src.ui.classification_view import render_classification
 from src.ui.contradiction_view import render_contradictions
 from src.ui.evidence_view import render_evidence
 from src.ui.reasoning_view import render_reasoning
@@ -36,6 +37,18 @@ def main():
 
     st.title("🌊 AquaTrace NLP")
     st.caption("Intelligent Scientific Evidence Investigation System")
+
+    mode = st.sidebar.radio(
+        "Application mode",
+        [
+            "Scientific Investigation",
+            "Passage Classification",
+        ],
+    )
+
+    if mode == "Passage Classification":
+        render_classification()
+        return
 
     settings = render_sidebar()
 

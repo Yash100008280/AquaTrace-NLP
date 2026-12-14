@@ -42,3 +42,71 @@ Question: What is microcystin?
 | Original-source reuse allowed | 2 | 1 | 1 | 1.67 s |
 
 This single Streamlit smoke test demonstrates answer generation and abstention. Caching and initialization may confound latency; no general speedup or accuracy claim is made. Original-source reuse is not independent corroboration.
+
+## Expanded Scientific Classification
+
+The expanded experiment includes:
+
+- 76 open-access scientific papers
+- 1,251 extracted sections
+- 2,557 scientific text chunks
+- 600 AI-reviewed passages
+- 508 accepted classification candidates
+- 355 training samples
+- 80 validation samples
+- 73 test samples
+- Zero document ID and chunk ID leakage
+
+| Model | Validation Accuracy | Validation Macro F1 | Test Accuracy | Test Macro F1 |
+|---|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression | 0.6000 | 0.4768 | 0.6712 | 0.6706 |
+| DistilBERT | 0.6375 | 0.6140 | 0.6849 | 0.6434 |
+
+DistilBERT was selected using validation macro F1.
+The best checkpoint was obtained at epoch 3.
+
+Training time:
+- TF-IDF: 0.4089 seconds
+- DistilBERT: 76.0677 seconds
+
+Test inference time:
+- TF-IDF: 0.0192 seconds
+- DistilBERT: 0.1576 seconds
+
+Final regression testing: 332 tests passed.
+
+The Streamlit application supports scientific investigation
+and scientific passage classification with both models.
+
+### Limitations
+
+The expanded dataset uses AI-assisted weak supervision.
+All expanded reference labels are AI-proposed.
+Independent human verification was not completed.
+
+Reported metrics measure agreement with AI-proposed
+reference labels, not independently established accuracy.
+
+The 50 percent low-confidence warning threshold is
+heuristic and has not been calibrated.
+
+DistilBERT may truncate passages beyond 256 tokens.
+Timing comparisons are hardware dependent.
+
+Document-level splitting does not guarantee the absence
+of semantically similar passages across documents.
+
+### Reproduction
+
+Run from the repository root with the required
+datasets and dependencies available:
+
+    python -m scripts.prepare_expanded_dataset
+    python -m training.train_expanded_tfidf
+    python -m training.train_expanded_distilbert
+    python -m scripts.compare_expanded_models
+
+Model checkpoints are generated locally under models/expanded/.
+
+Scientific source attribution is provided in
+docs/SCIENTIFIC_SOURCES.md.

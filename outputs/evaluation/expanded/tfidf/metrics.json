@@ -1,0 +1,26 @@
+{
+    "model": "TF-IDF + Logistic Regression",
+    "annotation_type": "AI_PROPOSED",
+    "human_verified": false,
+    "training_samples": 355,
+    "training_time_seconds": 0.40888150001410395,
+    "vocabulary_size": 12800,
+    "validation": {
+        "samples": 80,
+        "accuracy": 0.6,
+        "precision_macro": 0.5381994699067869,
+        "recall_macro": 0.48222607103041887,
+        "f1_macro": 0.4768483709273183,
+        "f1_weighted": 0.5748942669172932,
+        "inference_time_seconds": 0.02581419999478385
+    },
+    "test": {
+        "samples": 73,
+        "accuracy": 0.6712328767123288,
+        "precision_macro": 0.7586405529953918,
+        "recall_macro": 0.6349484823169034,
+        "f1_macro": 0.6706096681096682,
+        "f1_weighted": 0.6694292237442923,
+        "inference_time_seconds": 0.019214299973100424
+    }
+}

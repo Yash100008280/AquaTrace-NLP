@@ -250,3 +250,17 @@ Rule-based relationships remain unverified candidates. Entity filtering threshol
 ### Student verification
 
 Local execution, graph inspection, manual annotation and unit testing are required before reporting final evaluation results.
+
+## Expanded Dataset and Classification
+
+ChatGPT assisted with scientific literature discovery, download scripts, license filtering, XML extraction, chunking, semantic annotation, AI-assisted labeling, dataset splitting, model training, comparative evaluation, Streamlit integration and documentation.
+
+The student executed the scripts locally, inspected outputs, trained the models and tested the application.
+
+All 600 AI-reviewed passages were annotated with AI assistance. The 508 accepted candidates remain AI-proposed.
+
+A human review dataset of 165 passages was prepared, but independent manual verification was not completed.
+
+No AI-generated labels are claimed to be human-verified.
+
+Final regression test result: 332 tests passed.
