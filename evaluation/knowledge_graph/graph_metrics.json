@@ -1,0 +1,27 @@
+{
+    "nodes": 1612,
+    "edges": 4,
+    "density": 1.540279067761497e-06,
+    "average_degree": 0.004962779156327543,
+    "isolated_nodes": 1604,
+    "isolated_ratio": 0.9950372208436724,
+    "weak_components": 1608,
+    "largest_component": 2,
+    "entity_types": {
+        "LOCATION": 375,
+        "ORGANIZATION": 746,
+        "MISCELLANEOUS": 158,
+        "PARAMETER": 14,
+        "PHENOMENON": 6,
+        "SPECIES": 2,
+        "PERSON": 311
+    },
+    "relationship_types": {
+        "MONITORS": 1,
+        "PROMOTES": 1,
+        "CAUSES": 1,
+        "INCREASES": 1
+    },
+    "edges_missing_provenance": 0,
+    "self_loops": 0
+}

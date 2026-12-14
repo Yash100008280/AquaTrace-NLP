@@ -204,3 +204,49 @@ Pending local model execution, architecture inspection, demonstration experiment
 General-purpose NLI models may struggle with scientific terminology, numerical comparisons, unit conversions, temporal scope and complex negation.
 
 Model confidence is not equivalent to factual correctness. Independent evaluation and claim verification are required.
+
+## Interaction 010 — Knowledge Graph Construction
+
+### AI assistance
+
+ChatGPT assisted with graph theory, directed multigraphs, breadth-first search, adjacency matrices, scientific relationship extraction, entity normalization, graph construction and JSON serialization.
+
+### Engineering decisions
+
+- Use NetworkX MultiDiGraph to preserve parallel evidence relationships.
+- Identify entities using their type and canonical name.
+- Generate deterministic relationship identifiers using SHA-256.
+- Preserve source references, evidence, negation and uncertainty.
+- Support dictionary-only and hybrid transformer entity extraction.
+- Serialize the graph using NetworkX node-link JSON.
+
+### Student verification
+
+The initial graph foundation passed all 12 deterministic unit tests. Automatic graph construction, relationship extraction quality and graph serialization require further local verification.
+
+### Limitations
+
+Rule-based extraction may produce incorrect or incomplete relationships. Extracted relationships are unverified candidates. Full entity linking, scientific measurement integration and persistent incremental graph updates remain future development tasks.
+
+## Interaction 011 — Knowledge Graph Retrieval and Evaluation
+
+### AI assistance
+
+ChatGPT assisted with entity filtering, scientific relationship validation, measurement graph enrichment, multi-source BFS, graph-based evidence retrieval, PyVis visualization and structural graph evaluation.
+
+### Engineering decisions
+
+- Use entity-type compatibility rules to reject implausible relationship candidates.
+- Preserve normalized measurements, dates, locations and source provenance.
+- Retrieve original evidence chunks using bounded bidirectional graph traversal.
+- Rank graph evidence using entity coverage and graph proximity.
+- Generate interactive HTML visualizations for graph inspection.
+- Export reproducibly sampled relationships for independent manual annotation.
+
+### Limitations
+
+Rule-based relationships remain unverified candidates. Entity filtering thresholds and ranking weights require experimental validation. Graph connectivity does not establish scientific correctness. Manual review of extracted relationships estimates precision but cannot independently establish recall.
+
+### Student verification
+
+Local execution, graph inspection, manual annotation and unit testing are required before reporting final evaluation results.

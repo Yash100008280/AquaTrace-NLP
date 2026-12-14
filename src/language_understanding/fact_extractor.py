@@ -80,6 +80,46 @@ def unique_context(candidates):
 
     return None, "ambiguous"
 
+def classify_claim_type(sentence):
+
+    text = sentence.lower()
+
+    patterns = {
+
+        "target": (
+            r"\b(objective|target|goal)\b"
+        ),
+
+        "requirement": (
+            r"\b(require|requires|required|requirement)\b"
+        ),
+
+        "threshold": (
+            r"\b(threshold|limit|guideline|standard)\b"
+        ),
+
+        "forecast": (
+            r"\b(forecast|predicted|expected|projected)\b"
+        )
+    }
+
+    matches = [
+        claim_type
+        for claim_type, pattern in patterns.items()
+        if re.search(pattern, text)
+    ]
+
+    if len(matches) > 1:
+        return "requires_review"
+
+    if matches:
+        return matches[0]
+
+    if NON_OBSERVATION_CUES.search(sentence):
+        return "requires_review"
+
+    return "measurement_candidate"
+
 
 class ScientificFactExtractor:
 
@@ -148,7 +188,7 @@ class ScientificFactExtractor:
 
             else:
 
-                claim_type = "measurement_candidate"
+                claim_type = classify_claim_type(sentence)
 
             for measurement in measurements:
 

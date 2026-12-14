@@ -36,3 +36,25 @@ models/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+@'
+
+# Temporary repository backup archives
+/*.zip
+
+# Local model caches
+.cache/
+huggingface_cache/
+
+# Streamlit credentials
+**/.streamlit/secrets.toml
+
+# Local annotation backups
+data/labeled/*_backup.csv
+
+# Temporary files
+*.tmp
+*.log
+
+'@ | Add-Content -Encoding utf8 .gitignore
+/*.zip

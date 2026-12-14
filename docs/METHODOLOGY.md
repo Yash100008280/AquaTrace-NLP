@@ -1,0 +1,10 @@
+# Methodology
+
+## Corpus and retrieval
+Scientific text preprocessing retains meaningful terms and source metadata. Custom TF-IDF uses smoothed inverse document frequency and normalized term frequency; cosine similarity compares vectors. BM25 uses term saturation and document-length normalization (configured k1=1.5, b=0.75). Semantic retrieval uses all-MiniLM-L6-v2 embeddings and FAISS flat/HNSW indexes. Query analysis and routing select retrieval strategies; reciprocal rank fusion combines ranked results, and cross-encoder reranking can refine ordering.
+
+## Classification and extraction
+Six labels: MONITORING_FORECASTING, WATER_QUALITY, HEALTH_IMPACTS, MITIGATION_POLICY, GENERAL_BACKGROUND, CAUSES_DRIVERS. Experiments compare TF-IDF Logistic Regression and DistilBERT with different training schedules and weighted loss. Hybrid scientific entity extraction combines dictionaries and pretrained NER. Measurement extraction uses rules and context association; values and units are preserved with normalized representations. NetworkX directed multigraphs retain relationship provenance.
+
+## Reasoning and verification
+Claim ranking combines keyword Jaccard similarity and evidence score, with a definition bonus. Simple plural normalization improves matching. A narrow decomposition rule extracts a qualitative clause before a numerical existential clause while retaining the original compound sentence. Context checks require relevant parameters, locations and dates and defer explicit non-date numbers. Separate retrieval, reranking and context filtering select evidence. The DistilRoBERTa NLI cross-encoder maps entailment, contradiction and neutral scores using model configuration; truncated predictions are not accepted. The threshold is 0.90. For selected qualitative claims, inconclusive full-chunk predictions can fall back to up to three relevant sentences, retaining original evidence and verification scope. Conflicting decisive sentence labels are not silently resolved. Corrective verification can retrieve additional evidence. These heuristics require broader validation and sentence-level fallback increases inference calls.
