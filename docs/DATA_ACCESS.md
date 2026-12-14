@@ -90,3 +90,21 @@ Local validation results:
 - Dependency check: PASS
 - Regression tests: 335 passed
 - Frozen snapshot validation: PASS
+
+
+## Additional legacy source references
+
+| Local file | Source reference |
+|---|---|
+| ofr20161174_revised.pdf | https://doi.org/10.3133/ofr20161174 |
+| sir20245022.pdf | https://doi.org/10.3133/sir20245022 |
+| result.csv | https://www.waterqualitydata.us/ |
+
+The EPA 2025 Milestone Report PDF was created in June 2026.
+
+USGS and other federal government publications are generally
+public domain, except separately copyrighted material.
+
+Source references do not establish blanket redistribution
+permission. Exact CSV download parameters, individual rights
+exceptions and byte-identical reconstruction remain unverified.
