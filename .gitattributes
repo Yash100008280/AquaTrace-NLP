@@ -1,1 +1,4 @@
 src/**/*.py text eol=crlf
+evaluation/**/*.csv text eol=crlf
+evaluation/**/*.json text eol=crlf
+data/processed/*.jsonl text eol=crlf
